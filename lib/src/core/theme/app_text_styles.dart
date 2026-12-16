@@ -111,6 +111,34 @@ abstract final class AppTextStyles {
     color: AppColors.ink,
   );
 
+  static const TextStyle linkSm = TextStyle(
+    fontFamily: uiFamily,
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+    height: 1.5,
+    letterSpacing: 0,
+    decoration: TextDecoration.underline,
+    color: AppColors.ink,
+  );
+
+  static const TextStyle bodySm = TextStyle(
+    fontFamily: uiFamily,
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    height: 1.5,
+    letterSpacing: 0,
+    color: AppColors.mute,
+  );
+
+  static const TextStyle fieldLabel = TextStyle(
+    fontFamily: uiFamily,
+    fontSize: 12,
+    fontWeight: FontWeight.w600,
+    height: 1.5,
+    letterSpacing: 0,
+    color: AppColors.ink,
+  );
+
   static const TextStyle captionMd = TextStyle(
     fontFamily: uiFamily,
     fontSize: 14,
@@ -126,6 +154,16 @@ abstract final class AppTextStyles {
     fontWeight: FontWeight.w500,
     height: 1.5,
     letterSpacing: 0,
+    color: AppColors.mute,
+  );
+
+  /// Editorial brand tagline lockup used on Splash (`BECOME WHO YOU CHOOSE TO BE.`).
+  static const TextStyle brandTagline = TextStyle(
+    fontFamily: uiFamily,
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
+    height: 1.5,
+    letterSpacing: 2.2,
     color: AppColors.mute,
   );
 

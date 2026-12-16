@@ -28,7 +28,8 @@ class SkeletonHomeScreen extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (context) => AuthCubit(context.read<AuthRepository>()),
+          create: (context) =>
+              AuthCubit.fromRepository(context.read<AuthRepository>()),
         ),
         BlocProvider(
           create: (context) {

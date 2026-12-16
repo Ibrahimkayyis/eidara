@@ -21,14 +21,33 @@ import 'package:eidara/src/core/router/guards/auth_guard.dart' as _i106;
 import 'package:eidara/src/core/storage/preferences/preferences_service.dart'
     as _i262;
 import 'package:eidara/src/core/utils/id_generator.dart' as _i1;
+import 'package:eidara/src/modules/auth/auth_injection.dart' as _i338;
 import 'package:eidara/src/modules/auth/data/datasources/firebase_auth_datasource.dart'
     as _i669;
 import 'package:eidara/src/modules/auth/data/repositories/auth_repository_impl.dart'
     as _i180;
 import 'package:eidara/src/modules/auth/domain/repositories/auth_repository.dart'
     as _i547;
+import 'package:eidara/src/modules/auth/domain/usecases/check_auth_session.dart'
+    as _i799;
+import 'package:eidara/src/modules/auth/domain/usecases/register_with_email.dart'
+    as _i512;
+import 'package:eidara/src/modules/auth/domain/usecases/send_password_reset_email.dart'
+    as _i206;
+import 'package:eidara/src/modules/auth/domain/usecases/sign_in_with_apple.dart'
+    as _i384;
+import 'package:eidara/src/modules/auth/domain/usecases/sign_in_with_email.dart'
+    as _i366;
+import 'package:eidara/src/modules/auth/domain/usecases/sign_in_with_google.dart'
+    as _i854;
+import 'package:eidara/src/modules/auth/domain/usecases/sign_out.dart'
+    as _i1000;
 import 'package:eidara/src/modules/auth/presentation/cubit/auth_cubit.dart'
     as _i271;
+import 'package:eidara/src/modules/auth/presentation/cubit/reset_password_cubit.dart'
+    as _i627;
+import 'package:eidara/src/modules/auth/presentation/cubit/splash_cubit.dart'
+    as _i24;
 import 'package:eidara/src/modules/workout/data/repositories/skeleton_diagnostics_repository_impl.dart'
     as _i424;
 import 'package:eidara/src/modules/workout/domain/repositories/skeleton_diagnostics_repository.dart'
@@ -50,6 +69,7 @@ extension GetItInjectableX on _i174.GetIt {
   }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final coreModule = _$CoreModule();
+    final authInjectionModule = _$AuthInjectionModule();
     await gh.singletonAsync<_i460.SharedPreferences>(
       () => coreModule.sharedPreferences,
       preResolve: true,
@@ -90,17 +110,55 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i983.NotificationScheduler>(),
       ),
     );
-    gh.factory<_i271.AuthCubit>(
-      () => _i271.AuthCubit(gh<_i547.AuthRepository>()),
-    );
     gh.lazySingleton<_i106.AuthGuard>(
       () => _i106.AuthGuard(gh<_i547.AuthRepository>()),
     );
     gh.lazySingleton<_i655.AppRouter>(
       () => _i655.AppRouter(gh<_i106.AuthGuard>()),
     );
+    gh.factory<_i799.CheckAuthSession>(
+      () => authInjectionModule.checkAuthSession(gh<_i547.AuthRepository>()),
+    );
+    gh.factory<_i366.SignInWithEmail>(
+      () => authInjectionModule.signInWithEmail(gh<_i547.AuthRepository>()),
+    );
+    gh.factory<_i512.RegisterWithEmail>(
+      () => authInjectionModule.registerWithEmail(gh<_i547.AuthRepository>()),
+    );
+    gh.factory<_i854.SignInWithGoogle>(
+      () => authInjectionModule.signInWithGoogle(gh<_i547.AuthRepository>()),
+    );
+    gh.factory<_i384.SignInWithApple>(
+      () => authInjectionModule.signInWithApple(gh<_i547.AuthRepository>()),
+    );
+    gh.factory<_i206.SendPasswordResetEmail>(
+      () => authInjectionModule.sendPasswordResetEmail(
+        gh<_i547.AuthRepository>(),
+      ),
+    );
+    gh.factory<_i1000.SignOut>(
+      () => authInjectionModule.signOut(gh<_i547.AuthRepository>()),
+    );
+    gh.factory<_i24.SplashCubit>(
+      () => _i24.SplashCubit(gh<_i799.CheckAuthSession>()),
+    );
+    gh.factory<_i627.ResetPasswordCubit>(
+      () => _i627.ResetPasswordCubit(gh<_i206.SendPasswordResetEmail>()),
+    );
+    gh.factory<_i271.AuthCubit>(
+      () => _i271.AuthCubit(
+        gh<_i799.CheckAuthSession>(),
+        gh<_i366.SignInWithEmail>(),
+        gh<_i512.RegisterWithEmail>(),
+        gh<_i854.SignInWithGoogle>(),
+        gh<_i384.SignInWithApple>(),
+        gh<_i1000.SignOut>(),
+      ),
+    );
     return this;
   }
 }
 
 class _$CoreModule extends _i158.CoreModule {}
+
+class _$AuthInjectionModule extends _i338.AuthInjectionModule {}

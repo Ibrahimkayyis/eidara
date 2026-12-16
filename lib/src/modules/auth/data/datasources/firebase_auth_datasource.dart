@@ -39,19 +39,30 @@ class FirebaseAuthDataSource {
   }
 
   Future<AuthUser> registerWithEmail({
+    required String fullName,
     required String email,
     required String password,
   }) async {
     try {
+      final trimmedName = fullName.trim();
       final credential = await _firebaseAuth.createUserWithEmailAndPassword(
         email: email.trim(),
         password: password,
       );
-      final user = _mapUser(credential.user);
-      if (user == null) {
+      final firebaseUser = credential.user;
+      if (firebaseUser == null) {
         throw const AuthException('Registration failed.', 'null-user');
       }
-      return user;
+      if (trimmedName.isNotEmpty) {
+        await firebaseUser.updateDisplayName(trimmedName);
+      }
+      return AuthUser(
+        uid: firebaseUser.uid,
+        email: firebaseUser.email,
+        displayName: trimmedName.isNotEmpty
+            ? trimmedName
+            : firebaseUser.displayName,
+      );
     } on FirebaseAuthException catch (e) {
       throw AuthException(e.message ?? 'Registration failed.', e.code);
     }
@@ -116,6 +127,19 @@ class FirebaseAuthDataSource {
       return user;
     } on FirebaseAuthException catch (e) {
       throw AuthException(e.message ?? 'Apple sign-in failed.', e.code);
+    }
+  }
+
+  Future<void> sendPasswordResetEmail({required String email}) async {
+    try {
+      await _firebaseAuth.sendPasswordResetEmail(email: email.trim());
+    } on FirebaseAuthException catch (e) {
+      // Never leak whether an email is registered (PRD F1 / UF-02).
+      if (e.code == 'user-not-found') return;
+      throw AuthException(
+        e.message ?? 'Unable to send reset link. Please try again.',
+        e.code,
+      );
     }
   }
 

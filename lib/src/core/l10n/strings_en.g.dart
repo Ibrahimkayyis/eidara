@@ -40,6 +40,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$en app = _Translations$app$en._(_root);
+	@override late final _Translations$splash$en splash = _Translations$splash$en._(_root);
 	@override late final _Translations$common$en common = _Translations$common$en._(_root);
 	@override late final _Translations$settings$en settings = _Translations$settings$en._(_root);
 	@override late final _Translations$auth$en auth = _Translations$auth$en._(_root);
@@ -55,7 +56,20 @@ class _Translations$app$en extends Translations$app$id {
 	// Translations
 	@override String get name => 'Eidara';
 	@override String get tagline => 'BECOME WHO\nYOU CHOOSE\nTO BE.';
+	@override String get taglineInline => 'BECOME WHO YOU CHOOSE TO BE.';
 	@override String get subtitle => 'Gym training guide & progress tracker — Walking Skeleton';
+}
+
+// Path: splash
+class _Translations$splash$en extends Translations$splash$id {
+	_Translations$splash$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get logoSemantics => 'Eidara Logo';
+	@override String get errorTitle => 'Unable to start app';
+	@override String get errorSubtitle => 'We encountered an issue checking your session. Please try again.';
 }
 
 // Path: common
@@ -67,6 +81,7 @@ class _Translations$common$en extends Translations$common$id {
 	// Translations
 	@override String get loading => 'Loading...';
 	@override String get retry => 'Retry';
+	@override String get back => 'Back';
 	@override String get logout => 'Sign Out';
 	@override String get devBadge => 'DEV';
 	@override String get prodBadge => 'PROD';
@@ -96,21 +111,51 @@ class _Translations$auth$en extends Translations$auth$id {
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'SIGN IN TO EIDARA';
-	@override String get subtitle => 'Sign in to sync your training programs and workout history.';
+	@override String get title => 'SIGN IN.';
+	@override String get subtitle => 'Pick up where your training left off.';
+	@override String get registerTitle => 'CREATE ACCOUNT.';
+	@override String get registerSubtitle => 'Become who you choose to be.';
+	@override String get resetPasswordTitle => 'RESET PASSWORD.';
+	@override String get resetPasswordSubtitle => 'Enter your account email and we\'ll send a link to reset your password.';
+	@override String get sendResetLink => 'Send Reset Link';
+	@override String get resetLinkSent => 'Reset link sent';
+	@override String get resetLinkSentDescription => 'If an account matches this email, check your inbox for reset instructions.';
+	@override String get didntGetIt => 'Didn\'t get it?';
+	@override String resendIn({required Object seconds}) => 'Resend in ${seconds}s';
+	@override String get resendLink => 'Resend link';
+	@override String get backToSignIn => 'Back to Sign In';
+	@override String get fullNameLabel => 'Full Name';
+	@override String get fullNameHint => 'Alex Morgan';
 	@override String get emailLabel => 'Email';
-	@override String get emailHint => 'name@email.com';
+	@override String get emailHint => 'you@example.com';
 	@override String get passwordLabel => 'Password';
-	@override String get passwordHint => 'At least 6 characters';
+	@override String get passwordHint => 'Enter your password';
+	@override String get registerPasswordHint => 'Min. 8 characters';
+	@override String get confirmPasswordLabel => 'Confirm Password';
+	@override String get confirmPasswordHint => 'Re-enter password';
+	@override String get showPassword => 'Show';
+	@override String get hidePassword => 'Hide';
+	@override String get forgotPassword => 'Forgot password?';
 	@override String get signIn => 'Sign In';
 	@override String get register => 'Create Account';
+	@override String get orContinueWith => 'or continue with';
+	@override String get newToEidara => 'New to Eidara?';
+	@override String get createAccount => 'Create Account';
+	@override String get alreadyHaveAccount => 'Already have an account?';
+	@override String get googleShort => 'Google';
+	@override String get appleShort => 'Apple';
 	@override String get switchToRegister => 'Don\'t have an account? Register';
 	@override String get switchToSignIn => 'Already have an account? Sign In';
 	@override String get continueWithGoogle => 'Continue with Google';
 	@override String get continueWithApple => 'Continue with Apple';
+	@override String get invalidFullName => 'Full name must be at least 2 characters.';
 	@override String get invalidEmail => 'Please enter a valid email address.';
-	@override String get invalidPassword => 'Password must be at least 6 characters.';
-	@override String get authFailed => 'Authentication failed. Please check your connection or credentials.';
+	@override String get emptyPassword => 'Please enter your password.';
+	@override String get invalidPassword => 'Password must be at least 8 characters.';
+	@override String get passwordMismatch => 'Passwords do not match.';
+	@override String get authFailed => 'Email or password is incorrect. Please try again.';
+	@override String get forgotPasswordComingSoon => 'Password reset screen is coming soon.';
+	@override String get createAccountComingSoon => 'Registration screen is coming soon.';
 	@override String signedInAs({required Object email}) => 'Signed in as: ${email}';
 }
 
@@ -160,9 +205,14 @@ extension on TranslationsEn {
 		return switch (path) {
 			'app.name' => 'Eidara',
 			'app.tagline' => 'BECOME WHO\nYOU CHOOSE\nTO BE.',
+			'app.taglineInline' => 'BECOME WHO YOU CHOOSE TO BE.',
 			'app.subtitle' => 'Gym training guide & progress tracker — Walking Skeleton',
+			'splash.logoSemantics' => 'Eidara Logo',
+			'splash.errorTitle' => 'Unable to start app',
+			'splash.errorSubtitle' => 'We encountered an issue checking your session. Please try again.',
 			'common.loading' => 'Loading...',
 			'common.retry' => 'Retry',
+			'common.back' => 'Back',
 			'common.logout' => 'Sign Out',
 			'common.devBadge' => 'DEV',
 			'common.prodBadge' => 'PROD',
@@ -174,21 +224,51 @@ extension on TranslationsEn {
 			'settings.languageLabel' => 'Language',
 			'settings.langId' => 'Indonesia',
 			'settings.langEn' => 'English',
-			'auth.title' => 'SIGN IN TO EIDARA',
-			'auth.subtitle' => 'Sign in to sync your training programs and workout history.',
+			'auth.title' => 'SIGN IN.',
+			'auth.subtitle' => 'Pick up where your training left off.',
+			'auth.registerTitle' => 'CREATE ACCOUNT.',
+			'auth.registerSubtitle' => 'Become who you choose to be.',
+			'auth.resetPasswordTitle' => 'RESET PASSWORD.',
+			'auth.resetPasswordSubtitle' => 'Enter your account email and we\'ll send a link to reset your password.',
+			'auth.sendResetLink' => 'Send Reset Link',
+			'auth.resetLinkSent' => 'Reset link sent',
+			'auth.resetLinkSentDescription' => 'If an account matches this email, check your inbox for reset instructions.',
+			'auth.didntGetIt' => 'Didn\'t get it?',
+			'auth.resendIn' => ({required Object seconds}) => 'Resend in ${seconds}s',
+			'auth.resendLink' => 'Resend link',
+			'auth.backToSignIn' => 'Back to Sign In',
+			'auth.fullNameLabel' => 'Full Name',
+			'auth.fullNameHint' => 'Alex Morgan',
 			'auth.emailLabel' => 'Email',
-			'auth.emailHint' => 'name@email.com',
+			'auth.emailHint' => 'you@example.com',
 			'auth.passwordLabel' => 'Password',
-			'auth.passwordHint' => 'At least 6 characters',
+			'auth.passwordHint' => 'Enter your password',
+			'auth.registerPasswordHint' => 'Min. 8 characters',
+			'auth.confirmPasswordLabel' => 'Confirm Password',
+			'auth.confirmPasswordHint' => 'Re-enter password',
+			'auth.showPassword' => 'Show',
+			'auth.hidePassword' => 'Hide',
+			'auth.forgotPassword' => 'Forgot password?',
 			'auth.signIn' => 'Sign In',
 			'auth.register' => 'Create Account',
+			'auth.orContinueWith' => 'or continue with',
+			'auth.newToEidara' => 'New to Eidara?',
+			'auth.createAccount' => 'Create Account',
+			'auth.alreadyHaveAccount' => 'Already have an account?',
+			'auth.googleShort' => 'Google',
+			'auth.appleShort' => 'Apple',
 			'auth.switchToRegister' => 'Don\'t have an account? Register',
 			'auth.switchToSignIn' => 'Already have an account? Sign In',
 			'auth.continueWithGoogle' => 'Continue with Google',
 			'auth.continueWithApple' => 'Continue with Apple',
+			'auth.invalidFullName' => 'Full name must be at least 2 characters.',
 			'auth.invalidEmail' => 'Please enter a valid email address.',
-			'auth.invalidPassword' => 'Password must be at least 6 characters.',
-			'auth.authFailed' => 'Authentication failed. Please check your connection or credentials.',
+			'auth.emptyPassword' => 'Please enter your password.',
+			'auth.invalidPassword' => 'Password must be at least 8 characters.',
+			'auth.passwordMismatch' => 'Passwords do not match.',
+			'auth.authFailed' => 'Email or password is incorrect. Please try again.',
+			'auth.forgotPasswordComingSoon' => 'Password reset screen is coming soon.',
+			'auth.createAccountComingSoon' => 'Registration screen is coming soon.',
 			'auth.signedInAs' => ({required Object email}) => 'Signed in as: ${email}',
 			'diagnostics.title' => 'STACK VALIDATION',
 			'diagnostics.subtitle' => 'End-to-end Walking Skeleton verification before building P0 features.',

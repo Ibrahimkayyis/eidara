@@ -91,6 +91,8 @@ dev_dependencies:
 flutter_gen:
   output: lib/gen/
   line_length: 80
+  integrations:
+    flutter_svg: true
   colors:
     inputs:
       - assets/colors/colors.xml
@@ -99,6 +101,14 @@ flutter:
   uses-material-design: true
   assets:
     - assets/colors/
+    - assets/icons/ic_apple.svg
+    - assets/icons/ic_eye_closed_dark_grey.svg
+    - assets/icons/ic_eye_closed_light_grey.svg
+    - assets/icons/ic_eye_open_black.svg
+    - assets/icons/ic_eye_open_white.svg
+    - assets/icons/ic_google.svg
+    - assets/images/eidara_logo_black.svg
+    - assets/images/eidara_logo_white.svg
   fonts:
     - family: BebasNeue
       fonts:
