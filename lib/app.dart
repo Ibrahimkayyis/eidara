@@ -1,114 +1,106 @@
-import 'package:eidara/src/core/theme/app_colors.dart';
-import 'package:eidara/src/core/theme/app_spacing.dart';
-import 'package:eidara/src/core/theme/app_text_styles.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:eidara/src/core/config/app_constants.dart';
+import 'package:eidara/src/core/config/app_flavor.dart';
+import 'package:eidara/src/core/di/injection.dart';
+import 'package:eidara/src/core/l10n/strings.g.dart';
+import 'package:eidara/src/core/notifications/notification_scheduler.dart';
+import 'package:eidara/src/core/router/app_router.dart';
 import 'package:eidara/src/core/theme/app_theme.dart';
+import 'package:eidara/src/modules/auth/domain/repositories/auth_repository.dart';
+import 'package:eidara/src/modules/workout/domain/repositories/skeleton_diagnostics_repository.dart';
+import 'package:eidara/src/shared/cubits/app_settings_cubit.dart';
+import 'package:eidara/src/shared/cubits/app_settings_state.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
-class App extends StatelessWidget {
-  const App({super.key});
+class App extends StatefulWidget {
+  const App({
+    super.key,
+    this.router,
+    this.settingsCubit,
+    this.authRepository,
+    this.diagnosticsRepository,
+    this.notificationScheduler,
+    this.flavorConfig,
+  });
+
+  final AppRouter? router;
+  final AppSettingsCubit? settingsCubit;
+  final AuthRepository? authRepository;
+  final SkeletonDiagnosticsRepository? diagnosticsRepository;
+  final NotificationScheduler? notificationScheduler;
+  final FlavorConfig? flavorConfig;
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Eidara',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
-      themeMode: ThemeMode.system,
-      home: const _DesignPreviewHome(),
-    );
-  }
+  State<App> createState() => _AppState();
 }
 
-class _DesignPreviewHome extends StatelessWidget {
-  const _DesignPreviewHome();
+class _AppState extends State<App> {
+  late final AppRouter _router;
+  late final RouterConfig<UrlState> _routerConfig;
+  late final AppSettingsCubit _settingsCubit;
+  late final AuthRepository _authRepository;
+  late final SkeletonDiagnosticsRepository _diagnosticsRepository;
+  late final NotificationScheduler _notificationScheduler;
+  late final FlavorConfig _flavorConfig;
+
+  @override
+  void initState() {
+    super.initState();
+    _router = widget.router ?? sl<AppRouter>();
+    _routerConfig = _router.config();
+    _settingsCubit = widget.settingsCubit ?? sl<AppSettingsCubit>();
+    _authRepository = widget.authRepository ?? sl<AuthRepository>();
+    _diagnosticsRepository =
+        widget.diagnosticsRepository ?? sl<SkeletonDiagnosticsRepository>();
+    _notificationScheduler =
+        widget.notificationScheduler ?? sl<NotificationScheduler>();
+    _flavorConfig = widget.flavorConfig ?? sl<FlavorConfig>();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('EIDARA'),
-      ),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          children: [
-            Container(
-              color: colors.primary,
-              padding: const EdgeInsets.all(AppSpacing.xl),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'BECOME WHO\nYOU CHOOSE\nTO BE.',
-                    style: AppTextStyles.displayCampaignMobile.copyWith(
-                      color: colors.onPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                  Text(
-                    'Gym training guide & progress tracker',
-                    style: AppTextStyles.bodyMd.copyWith(
-                      color: AppColors.stone,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: colors.surface,
-                      foregroundColor: colors.onSurface,
-                    ),
-                    child: const Text('Get Started'),
-                  ),
-                ],
-              ),
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<AuthRepository>.value(value: _authRepository),
+        RepositoryProvider<SkeletonDiagnosticsRepository>.value(
+          value: _diagnosticsRepository,
+        ),
+        RepositoryProvider<NotificationScheduler>.value(
+          value: _notificationScheduler,
+        ),
+        RepositoryProvider<FlavorConfig>.value(value: _flavorConfig),
+      ],
+      child: BlocProvider<AppSettingsCubit>.value(
+        value: _settingsCubit,
+        child: TranslationProvider(
+          child: ScreenUtilInit(
+            designSize: const Size(
+              AppConstants.designWidth,
+              AppConstants.designHeight,
             ),
-            const SizedBox(height: AppSpacing.section),
-            Text(
-              'DESIGN TOKENS',
-              style: theme.textTheme.headlineLarge,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              'Monochrome editorial chrome, 8px grid, flat cards, pill CTAs.',
-              style: theme.textTheme.bodySmall,
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            const Divider(),
-            const SizedBox(height: AppSpacing.lg),
-            Container(
-              color: colors.surfaceContainerHighest,
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'PRIMARY & SECONDARY PILLS',
-                    style: theme.textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Wrap(
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.sm,
-                    children: [
-                      FilledButton(
-                        onPressed: () {},
-                        child: const Text('Start Workout'),
-                      ),
-                      ElevatedButton(
-                        onPressed: () {},
-                        child: const Text('Browse Catalog'),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
+            minTextAdapt: true,
+            splitScreenMode: true,
+            builder: (context, _) {
+              return BlocBuilder<AppSettingsCubit, AppSettingsState>(
+                builder: (context, settings) {
+                  return MaterialApp.router(
+                    title: _flavorConfig.appName,
+                    debugShowCheckedModeBanner: false,
+                    theme: AppTheme.light(),
+                    darkTheme: AppTheme.dark(),
+                    themeMode: settings.themeMode,
+                    locale: TranslationProvider.of(context).flutterLocale,
+                    supportedLocales: AppLocaleUtils.supportedLocales,
+                    localizationsDelegates:
+                        GlobalMaterialLocalizations.delegates,
+                    routerConfig: _routerConfig,
+                  );
+                },
+              );
+            },
+          ),
         ),
       ),
     );

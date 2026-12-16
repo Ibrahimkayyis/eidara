@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "892058800128",
+    "project_id": "eidara-app-dev",
+    "storage_bucket": "eidara-app-dev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:892058800128:android:f56ae9a755a87ee27808e5",
+        "android_client_info": {
+          "package_name": "com.ibrahimkayyis.eidara.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5B0evAO7KU8Ryjna9txXGuAV5X6Iq-10"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

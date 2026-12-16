@@ -1,0 +1,34 @@
+targets:
+  $default:
+    builders:
+      auto_route_generator:auto_route_generator:
+        generate_for:
+          - lib/src/core/router/**.dart
+          - lib/src/modules/**/presentation/screens/**.dart
+      auto_route_generator:auto_router_generator:
+        generate_for:
+          - lib/src/core/router/app_router.dart
+      injectable_generator:injectable_builder:
+        generate_for:
+          - lib/src/**.dart
+      injectable_generator:injectable_config_builder:
+        generate_for:
+          - lib/src/core/di/injection.dart
+      freezed:
+        generate_for:
+          - lib/src/**/models/**.dart
+          - lib/src/**/entities/**.dart
+          - lib/src/**/cubit/**.dart
+          - lib/src/shared/cubits/**.dart
+          - lib/src/core/storage/hive/**.dart
+      json_serializable:
+        generate_for:
+          - lib/src/**/models/**.dart
+          - lib/src/core/storage/hive/**.dart
+      hive_ce_generator:hive_type_adapter_generator:
+        generate_for:
+          - lib/src/**/models/**.dart
+          - lib/src/core/storage/hive/**.dart
+      hive_ce_generator:hive_adapters_generator:
+        generate_for:
+          - lib/src/core/storage/hive/adapters/hive_adapters.dart

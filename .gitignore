@@ -18,8 +18,10 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# VS Code related
+# VS Code & local IDE diagnostics
 .vscode/
+.saropa/
+reports/
 
 # Flutter/Dart/Pub related
 **/doc/api/

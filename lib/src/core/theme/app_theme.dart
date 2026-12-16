@@ -8,17 +8,12 @@ abstract final class AppTheme {
   static ThemeData light() {
     const colorScheme = ColorScheme.light(
       primary: AppColors.primary,
-      onPrimary: AppColors.onPrimary,
       secondary: AppColors.softCloud,
-      onSecondary: AppColors.ink,
-      surface: AppColors.canvas,
-      onSurface: AppColors.ink,
       surfaceContainerHighest: AppColors.softCloud,
       onSurfaceVariant: AppColors.mute,
       outline: AppColors.hairline,
       outlineVariant: AppColors.hairlineSoft,
       error: AppColors.sale,
-      onError: AppColors.onPrimary,
     );
 
     return _buildTheme(
@@ -43,7 +38,6 @@ abstract final class AppTheme {
       secondary: AppColors.darkSurface,
       onSecondary: AppColors.onPrimary,
       surface: AppColors.darkCanvas,
-      onSurface: AppColors.onPrimary,
       surfaceContainerHighest: AppColors.darkSurface,
       onSurfaceVariant: AppColors.stone,
       outline: AppColors.darkHairline,
@@ -100,9 +94,7 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
         titleTextStyle: AppTextStyles.headingMd.copyWith(color: primaryText),
-        shape: Border(
-          bottom: BorderSide(color: bottomHairlineColor),
-        ),
+        shape: Border(bottom: BorderSide(color: bottomHairlineColor)),
       ),
       cardTheme: const CardThemeData(
         elevation: 0,
@@ -154,10 +146,15 @@ abstract final class AppTheme {
         backgroundColor: scaffoldBackground,
         selectedColor: primaryButtonBg,
         labelStyle: AppTextStyles.buttonSm.copyWith(color: primaryText),
-        secondaryLabelStyle: AppTextStyles.buttonSm.copyWith(color: primaryButtonFg),
+        secondaryLabelStyle: AppTextStyles.buttonSm.copyWith(
+          color: primaryButtonFg,
+        ),
         side: BorderSide(color: dividerColor),
         shape: pillShape,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
         showCheckmark: false,
       ),
       inputDecorationTheme: InputDecorationTheme(
