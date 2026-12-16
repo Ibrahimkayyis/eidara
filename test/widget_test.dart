@@ -21,8 +21,7 @@ class _MockAuthRepository extends Mock implements AuthRepository;
 class _MockDiagnosticsRepository extends Mock
     implements SkeletonDiagnosticsRepository;
 
-class _MockNotificationService extends Mock
-    implements LocalNotificationService;
+class _MockNotificationService extends Mock implements LocalNotificationService;
 
 void main() {
   late _MockAuthRepository authRepository;
@@ -41,9 +40,8 @@ void main() {
     router = AppRouter(AuthGuard(authRepository));
     scheduler = NotificationScheduler(_MockNotificationService());
 
-    when(() => diagnosticsRepository.readLocalTestWorkouts(any())).thenAnswer(
-      (_) async => const Success(LocalHiveSummary(count: 0)),
-    );
+    when(() => diagnosticsRepository.readLocalTestWorkouts(any()))
+        .thenAnswer((_) async => const Success(LocalHiveSummary(count: 0)));
   });
 
   tearDown(() async {
@@ -76,15 +74,15 @@ void main() {
       );
       await settingsCubit.setLocale(AppLocale.id);
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 1300));
       await tester.pump(const Duration(milliseconds: 500));
 
-      expect(find.text('EIDARA'), findsOneWidget);
+      expect(find.text('MASUK.'), findsOneWidget);
 
-      // Scroll past the 2.0x-scaled display hero to reach the form header.
-      await tester.drag(find.byType(ListView), const Offset(0, -450));
+      // Scroll through the 2.0x-scaled Login screen to verify zero overflow.
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -500));
       await tester.pump();
-      expect(find.text('MASUK KE EIDARA'), findsOneWidget);
+      expect(find.text('Buat Akun'), findsOneWidget);
 
       final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
       expect(materialApp.theme?.colorScheme.primary, const Color(0xFF111111));
@@ -95,7 +93,10 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.text('SIGN IN TO EIDARA'), findsOneWidget);
+      expect(find.text('Create Account'), findsOneWidget);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, 500));
+      await tester.pump();
+      expect(find.text('SIGN IN.'), findsOneWidget);
       final updatedApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
       expect(updatedApp.themeMode, ThemeMode.dark);
 
@@ -107,9 +108,8 @@ void main() {
   );
 
   testWidgets('Authenticated user lands on SkeletonHomeScreen', (tester) async {
-    when(() => authRepository.currentUser).thenReturn(
-      const AuthUser(uid: 'u1', email: 'test@eidara.app'),
-    );
+    when(() => authRepository.currentUser)
+        .thenReturn(const AuthUser(uid: 'u1', email: 'test@eidara.app'));
 
     await tester.pumpWidget(
       App(
@@ -122,11 +122,100 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(const Duration(milliseconds: 1300));
     await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('VALIDASI STACK'), findsOneWidget);
     expect(find.text('Masuk sebagai: test@eidara.app'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'Unauthenticated user navigates from Login to Register and back',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      when(() => authRepository.currentUser).thenReturn(null);
+
+      await tester.pumpWidget(
+        App(
+          router: router,
+          settingsCubit: settingsCubit,
+          authRepository: authRepository,
+          diagnosticsRepository: diagnosticsRepository,
+          notificationScheduler: scheduler,
+          flavorConfig: FlavorConfig.dev,
+        ),
+      );
+      await settingsCubit.setLocale(AppLocale.id);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1300));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.text('MASUK.'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Buat Akun'));
+      await tester.tap(find.text('Buat Akun'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('BUAT AKUN.'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Kembali'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('MASUK.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Unauthenticated user navigates from Login to Reset Password and back',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      when(() => authRepository.currentUser).thenReturn(null);
+
+      await tester.pumpWidget(
+        App(
+          router: router,
+          settingsCubit: settingsCubit,
+          authRepository: authRepository,
+          diagnosticsRepository: diagnosticsRepository,
+          notificationScheduler: scheduler,
+          flavorConfig: FlavorConfig.dev,
+        ),
+      );
+      await settingsCubit.setLocale(AppLocale.id);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1300));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.text('MASUK.'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Lupa kata sandi?'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Lupa kata sandi?'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('RESET KATA SANDI.'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Kembali ke Masuk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kembali ke Masuk'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('MASUK.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

@@ -1,33 +1,75 @@
+import 'package:eidara/src/core/usecase/usecase.dart';
 import 'package:eidara/src/modules/auth/domain/repositories/auth_repository.dart';
+import 'package:eidara/src/modules/auth/domain/usecases/check_auth_session.dart';
+import 'package:eidara/src/modules/auth/domain/usecases/register_with_email.dart';
+import 'package:eidara/src/modules/auth/domain/usecases/sign_in_with_apple.dart';
+import 'package:eidara/src/modules/auth/domain/usecases/sign_in_with_email.dart';
+import 'package:eidara/src/modules/auth/domain/usecases/sign_in_with_google.dart';
+import 'package:eidara/src/modules/auth/domain/usecases/sign_out.dart';
 import 'package:eidara/src/modules/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-/// Screen-scoped Cubit for authentication actions (Cubit-only per `Rules.md`).
+/// Screen-scoped Cubit for authentication actions (`Rules.md` §6.1 & §6.3).
+///
+/// Delegates all business operations exclusively to pure-Dart domain Use Cases.
 @injectable
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit(this._authRepository) : super(const AuthState.initial());
+  AuthCubit(
+    this._checkAuthSession,
+    this._signInWithEmail,
+    this._registerWithEmail,
+    this._signInWithGoogle,
+    this._signInWithApple,
+    this._signOut,
+  ) : super(const AuthState.initial());
 
-  final AuthRepository _authRepository;
+  /// Convenience constructor for screen-scoped `BlocProvider` wiring from a
+  /// `RepositoryProvider`-injected [AuthRepository] (without calling `sl<T>()`
+  /// inside widgets per `Rules.md` §7.6).
+  factory AuthCubit.fromRepository(AuthRepository authRepository) {
+    return AuthCubit(
+      CheckAuthSession(authRepository),
+      SignInWithEmail(authRepository),
+      RegisterWithEmail(authRepository),
+      SignInWithGoogle(authRepository),
+      SignInWithApple(authRepository),
+      SignOut(authRepository),
+    );
+  }
 
-  void checkSession() {
-    final user = _authRepository.currentUser;
-    if (user != null) {
-      emit(AuthState.authenticated(user));
-    } else {
-      emit(const AuthState.unauthenticated());
-    }
+  final CheckAuthSession _checkAuthSession;
+  final SignInWithEmail _signInWithEmail;
+  final RegisterWithEmail _registerWithEmail;
+  final SignInWithGoogle _signInWithGoogle;
+  final SignInWithApple _signInWithApple;
+  final SignOut _signOut;
+
+  Future<void> checkSession() async {
+    final result = await _checkAuthSession(const NoParams());
+    if (isClosed) return;
+    result.when(
+      success: (user) {
+        if (user != null) {
+          emit(AuthState.authenticated(user));
+        } else {
+          emit(const AuthState.unauthenticated());
+        }
+      },
+      error: (failure) => emit(AuthState.failure(failure.message)),
+    );
   }
 
   Future<void> signInWithEmail({
     required String email,
     required String password,
   }) async {
+    if (state is AuthLoading) return;
     emit(const AuthState.loading());
-    final result = await _authRepository.signInWithEmail(
-      email: email,
-      password: password,
+    final result = await _signInWithEmail(
+      SignInWithEmailParams(email: email, password: password),
     );
+    if (isClosed) return;
     result.when(
       success: (user) => emit(AuthState.authenticated(user)),
       error: (failure) => emit(AuthState.failure(failure.message)),
@@ -35,14 +77,20 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> registerWithEmail({
+    required String fullName,
     required String email,
     required String password,
   }) async {
+    if (state is AuthLoading) return;
     emit(const AuthState.loading());
-    final result = await _authRepository.registerWithEmail(
-      email: email,
-      password: password,
+    final result = await _registerWithEmail(
+      RegisterWithEmailParams(
+        fullName: fullName,
+        email: email,
+        password: password,
+      ),
     );
+    if (isClosed) return;
     result.when(
       success: (user) => emit(AuthState.authenticated(user)),
       error: (failure) => emit(AuthState.failure(failure.message)),
@@ -50,8 +98,10 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> signInWithGoogle() async {
+    if (state is AuthLoading) return;
     emit(const AuthState.loading());
-    final result = await _authRepository.signInWithGoogle();
+    final result = await _signInWithGoogle(const NoParams());
+    if (isClosed) return;
     result.when(
       success: (user) => emit(AuthState.authenticated(user)),
       error: (failure) => emit(AuthState.failure(failure.message)),
@@ -59,8 +109,10 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> signInWithApple() async {
+    if (state is AuthLoading) return;
     emit(const AuthState.loading());
-    final result = await _authRepository.signInWithApple();
+    final result = await _signInWithApple(const NoParams());
+    if (isClosed) return;
     result.when(
       success: (user) => emit(AuthState.authenticated(user)),
       error: (failure) => emit(AuthState.failure(failure.message)),
@@ -68,11 +120,19 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> signOut() async {
+    if (state is AuthLoading) return;
     emit(const AuthState.loading());
-    final result = await _authRepository.signOut();
+    final result = await _signOut(const NoParams());
+    if (isClosed) return;
     result.when(
       success: (_) => emit(const AuthState.unauthenticated()),
       error: (failure) => emit(AuthState.failure(failure.message)),
     );
+  }
+
+  void clearError() {
+    if (state is AuthError) {
+      emit(const AuthState.initial());
+    }
   }
 }

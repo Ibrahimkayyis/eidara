@@ -12,6 +12,7 @@ abstract interface class AuthRepository {
   });
 
   Future<Result<AuthUser>> registerWithEmail({
+    required String fullName,
     required String email,
     required String password,
   });
@@ -19,6 +20,8 @@ abstract interface class AuthRepository {
   Future<Result<AuthUser>> signInWithGoogle();
 
   Future<Result<AuthUser>> signInWithApple();
+
+  Future<Result<void>> sendPasswordResetEmail({required String email});
 
   Future<Result<void>> signOut();
 }

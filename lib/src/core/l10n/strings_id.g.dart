@@ -42,6 +42,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 	late final Translations$app$id app = Translations$app$id.internal(_root);
+	late final Translations$splash$id splash = Translations$splash$id.internal(_root);
 	late final Translations$common$id common = Translations$common$id.internal(_root);
 	late final Translations$settings$id settings = Translations$settings$id.internal(_root);
 	late final Translations$auth$id auth = Translations$auth$id.internal(_root);
@@ -62,8 +63,29 @@ class Translations$app$id {
 	/// id: 'BECOME WHO YOU CHOOSE TO BE.'
 	String get tagline => 'BECOME WHO\nYOU CHOOSE\nTO BE.';
 
+	/// id: 'BECOME WHO YOU CHOOSE TO BE.'
+	String get taglineInline => 'BECOME WHO YOU CHOOSE TO BE.';
+
 	/// id: 'Panduan latihan gym & pelacak progres — Walking Skeleton'
 	String get subtitle => 'Panduan latihan gym & pelacak progres — Walking Skeleton';
+}
+
+// Path: splash
+class Translations$splash$id {
+	Translations$splash$id.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// id: 'Logo Eidara'
+	String get logoSemantics => 'Logo Eidara';
+
+	/// id: 'Gagal memuat aplikasi'
+	String get errorTitle => 'Gagal memuat aplikasi';
+
+	/// id: 'Terjadi kendala saat memeriksa sesi Anda. Silakan coba lagi.'
+	String get errorSubtitle => 'Terjadi kendala saat memeriksa sesi Anda. Silakan coba lagi.';
 }
 
 // Path: common
@@ -79,6 +101,9 @@ class Translations$common$id {
 
 	/// id: 'Coba Lagi'
 	String get retry => 'Coba Lagi';
+
+	/// id: 'Kembali'
+	String get back => 'Kembali';
 
 	/// id: 'Keluar'
 	String get logout => 'Keluar';
@@ -131,29 +156,104 @@ class Translations$auth$id {
 
 	// Translations
 
-	/// id: 'MASUK KE EIDARA'
-	String get title => 'MASUK KE EIDARA';
+	/// id: 'MASUK.'
+	String get title => 'MASUK.';
 
-	/// id: 'Masuk untuk memulihkan program dan riwayat latihan Anda.'
-	String get subtitle => 'Masuk untuk memulihkan program dan riwayat latihan Anda.';
+	/// id: 'Lanjutkan latihan dari titik terakhir Anda.'
+	String get subtitle => 'Lanjutkan latihan dari titik terakhir Anda.';
+
+	/// id: 'BUAT AKUN.'
+	String get registerTitle => 'BUAT AKUN.';
+
+	/// id: 'Become who you choose to be.'
+	String get registerSubtitle => 'Become who you choose to be.';
+
+	/// id: 'RESET KATA SANDI.'
+	String get resetPasswordTitle => 'RESET KATA SANDI.';
+
+	/// id: 'Masukkan email akun Anda dan kami akan mengirim tautan untuk mereset kata sandi.'
+	String get resetPasswordSubtitle => 'Masukkan email akun Anda dan kami akan mengirim tautan untuk mereset kata sandi.';
+
+	/// id: 'Kirim Tautan Reset'
+	String get sendResetLink => 'Kirim Tautan Reset';
+
+	/// id: 'Tautan reset terkirim'
+	String get resetLinkSent => 'Tautan reset terkirim';
+
+	/// id: 'Jika akun cocok dengan email ini, periksa kotak masuk Anda untuk petunjuk reset.'
+	String get resetLinkSentDescription => 'Jika akun cocok dengan email ini, periksa kotak masuk Anda untuk petunjuk reset.';
+
+	/// id: 'Belum menerima?'
+	String get didntGetIt => 'Belum menerima?';
+
+	/// id: 'Kirim ulang dalam ${seconds}d'
+	String resendIn({required Object seconds}) => 'Kirim ulang dalam ${seconds}d';
+
+	/// id: 'Kirim ulang'
+	String get resendLink => 'Kirim ulang';
+
+	/// id: 'Kembali ke Masuk'
+	String get backToSignIn => 'Kembali ke Masuk';
+
+	/// id: 'Nama Lengkap'
+	String get fullNameLabel => 'Nama Lengkap';
+
+	/// id: 'Nama lengkap Anda'
+	String get fullNameHint => 'Nama lengkap Anda';
 
 	/// id: 'Email'
 	String get emailLabel => 'Email';
 
-	/// id: 'nama@email.com'
-	String get emailHint => 'nama@email.com';
+	/// id: 'kamu@contoh.com'
+	String get emailHint => 'kamu@contoh.com';
 
 	/// id: 'Kata Sandi'
 	String get passwordLabel => 'Kata Sandi';
 
-	/// id: 'Minimal 6 karakter'
-	String get passwordHint => 'Minimal 6 karakter';
+	/// id: 'Masukkan kata sandi Anda'
+	String get passwordHint => 'Masukkan kata sandi Anda';
+
+	/// id: 'Min. 8 karakter'
+	String get registerPasswordHint => 'Min. 8 karakter';
+
+	/// id: 'Konfirmasi Kata Sandi'
+	String get confirmPasswordLabel => 'Konfirmasi Kata Sandi';
+
+	/// id: 'Masukkan ulang kata sandi'
+	String get confirmPasswordHint => 'Masukkan ulang kata sandi';
+
+	/// id: 'Lihat'
+	String get showPassword => 'Lihat';
+
+	/// id: 'Sembunyi'
+	String get hidePassword => 'Sembunyi';
+
+	/// id: 'Lupa kata sandi?'
+	String get forgotPassword => 'Lupa kata sandi?';
 
 	/// id: 'Masuk'
 	String get signIn => 'Masuk';
 
-	/// id: 'Daftar Akun Baru'
-	String get register => 'Daftar Akun Baru';
+	/// id: 'Buat Akun'
+	String get register => 'Buat Akun';
+
+	/// id: 'atau lanjutkan dengan'
+	String get orContinueWith => 'atau lanjutkan dengan';
+
+	/// id: 'Baru di Eidara?'
+	String get newToEidara => 'Baru di Eidara?';
+
+	/// id: 'Buat Akun'
+	String get createAccount => 'Buat Akun';
+
+	/// id: 'Sudah punya akun?'
+	String get alreadyHaveAccount => 'Sudah punya akun?';
+
+	/// id: 'Google'
+	String get googleShort => 'Google';
+
+	/// id: 'Apple'
+	String get appleShort => 'Apple';
 
 	/// id: 'Belum punya akun? Daftar'
 	String get switchToRegister => 'Belum punya akun? Daftar';
@@ -167,14 +267,29 @@ class Translations$auth$id {
 	/// id: 'Lanjutkan dengan Apple'
 	String get continueWithApple => 'Lanjutkan dengan Apple';
 
+	/// id: 'Nama lengkap minimal 2 karakter.'
+	String get invalidFullName => 'Nama lengkap minimal 2 karakter.';
+
 	/// id: 'Format email tidak valid.'
 	String get invalidEmail => 'Format email tidak valid.';
 
-	/// id: 'Kata sandi minimal 6 karakter.'
-	String get invalidPassword => 'Kata sandi minimal 6 karakter.';
+	/// id: 'Masukkan kata sandi Anda.'
+	String get emptyPassword => 'Masukkan kata sandi Anda.';
 
-	/// id: 'Autentikasi gagal. Periksa koneksi atau kredensial Anda.'
-	String get authFailed => 'Autentikasi gagal. Periksa koneksi atau kredensial Anda.';
+	/// id: 'Kata sandi minimal 8 karakter.'
+	String get invalidPassword => 'Kata sandi minimal 8 karakter.';
+
+	/// id: 'Konfirmasi kata sandi tidak cocok.'
+	String get passwordMismatch => 'Konfirmasi kata sandi tidak cocok.';
+
+	/// id: 'Email atau kata sandi tidak sesuai. Silakan coba lagi.'
+	String get authFailed => 'Email atau kata sandi tidak sesuai. Silakan coba lagi.';
+
+	/// id: 'Halaman reset kata sandi segera tersedia.'
+	String get forgotPasswordComingSoon => 'Halaman reset kata sandi segera tersedia.';
+
+	/// id: 'Halaman pendaftaran akun segera tersedia.'
+	String get createAccountComingSoon => 'Halaman pendaftaran akun segera tersedia.';
 
 	/// id: 'Masuk sebagai: $email'
 	String signedInAs({required Object email}) => 'Masuk sebagai: ${email}';
@@ -280,9 +395,14 @@ extension on Translations {
 		return switch (path) {
 			'app.name' => 'Eidara',
 			'app.tagline' => 'BECOME WHO\nYOU CHOOSE\nTO BE.',
+			'app.taglineInline' => 'BECOME WHO YOU CHOOSE TO BE.',
 			'app.subtitle' => 'Panduan latihan gym & pelacak progres — Walking Skeleton',
+			'splash.logoSemantics' => 'Logo Eidara',
+			'splash.errorTitle' => 'Gagal memuat aplikasi',
+			'splash.errorSubtitle' => 'Terjadi kendala saat memeriksa sesi Anda. Silakan coba lagi.',
 			'common.loading' => 'Memuat...',
 			'common.retry' => 'Coba Lagi',
+			'common.back' => 'Kembali',
 			'common.logout' => 'Keluar',
 			'common.devBadge' => 'DEV',
 			'common.prodBadge' => 'PROD',
@@ -294,21 +414,51 @@ extension on Translations {
 			'settings.languageLabel' => 'Bahasa',
 			'settings.langId' => 'Indonesia',
 			'settings.langEn' => 'English',
-			'auth.title' => 'MASUK KE EIDARA',
-			'auth.subtitle' => 'Masuk untuk memulihkan program dan riwayat latihan Anda.',
+			'auth.title' => 'MASUK.',
+			'auth.subtitle' => 'Lanjutkan latihan dari titik terakhir Anda.',
+			'auth.registerTitle' => 'BUAT AKUN.',
+			'auth.registerSubtitle' => 'Become who you choose to be.',
+			'auth.resetPasswordTitle' => 'RESET KATA SANDI.',
+			'auth.resetPasswordSubtitle' => 'Masukkan email akun Anda dan kami akan mengirim tautan untuk mereset kata sandi.',
+			'auth.sendResetLink' => 'Kirim Tautan Reset',
+			'auth.resetLinkSent' => 'Tautan reset terkirim',
+			'auth.resetLinkSentDescription' => 'Jika akun cocok dengan email ini, periksa kotak masuk Anda untuk petunjuk reset.',
+			'auth.didntGetIt' => 'Belum menerima?',
+			'auth.resendIn' => ({required Object seconds}) => 'Kirim ulang dalam ${seconds}d',
+			'auth.resendLink' => 'Kirim ulang',
+			'auth.backToSignIn' => 'Kembali ke Masuk',
+			'auth.fullNameLabel' => 'Nama Lengkap',
+			'auth.fullNameHint' => 'Nama lengkap Anda',
 			'auth.emailLabel' => 'Email',
-			'auth.emailHint' => 'nama@email.com',
+			'auth.emailHint' => 'kamu@contoh.com',
 			'auth.passwordLabel' => 'Kata Sandi',
-			'auth.passwordHint' => 'Minimal 6 karakter',
+			'auth.passwordHint' => 'Masukkan kata sandi Anda',
+			'auth.registerPasswordHint' => 'Min. 8 karakter',
+			'auth.confirmPasswordLabel' => 'Konfirmasi Kata Sandi',
+			'auth.confirmPasswordHint' => 'Masukkan ulang kata sandi',
+			'auth.showPassword' => 'Lihat',
+			'auth.hidePassword' => 'Sembunyi',
+			'auth.forgotPassword' => 'Lupa kata sandi?',
 			'auth.signIn' => 'Masuk',
-			'auth.register' => 'Daftar Akun Baru',
+			'auth.register' => 'Buat Akun',
+			'auth.orContinueWith' => 'atau lanjutkan dengan',
+			'auth.newToEidara' => 'Baru di Eidara?',
+			'auth.createAccount' => 'Buat Akun',
+			'auth.alreadyHaveAccount' => 'Sudah punya akun?',
+			'auth.googleShort' => 'Google',
+			'auth.appleShort' => 'Apple',
 			'auth.switchToRegister' => 'Belum punya akun? Daftar',
 			'auth.switchToSignIn' => 'Sudah punya akun? Masuk',
 			'auth.continueWithGoogle' => 'Lanjutkan dengan Google',
 			'auth.continueWithApple' => 'Lanjutkan dengan Apple',
+			'auth.invalidFullName' => 'Nama lengkap minimal 2 karakter.',
 			'auth.invalidEmail' => 'Format email tidak valid.',
-			'auth.invalidPassword' => 'Kata sandi minimal 6 karakter.',
-			'auth.authFailed' => 'Autentikasi gagal. Periksa koneksi atau kredensial Anda.',
+			'auth.emptyPassword' => 'Masukkan kata sandi Anda.',
+			'auth.invalidPassword' => 'Kata sandi minimal 8 karakter.',
+			'auth.passwordMismatch' => 'Konfirmasi kata sandi tidak cocok.',
+			'auth.authFailed' => 'Email atau kata sandi tidak sesuai. Silakan coba lagi.',
+			'auth.forgotPasswordComingSoon' => 'Halaman reset kata sandi segera tersedia.',
+			'auth.createAccountComingSoon' => 'Halaman pendaftaran akun segera tersedia.',
 			'auth.signedInAs' => ({required Object email}) => 'Masuk sebagai: ${email}',
 			'diagnostics.title' => 'VALIDASI STACK',
 			'diagnostics.subtitle' => 'Verifikasi end-to-end Walking Skeleton sebelum pengembangan fitur P0.',

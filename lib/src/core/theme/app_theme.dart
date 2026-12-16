@@ -180,6 +180,11 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: const BorderSide(color: AppColors.sale, width: 1.5),
         ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: const BorderSide(color: AppColors.sale, width: 2),
+        ),
+        errorStyle: AppTextStyles.captionSm.copyWith(color: AppColors.sale),
         hintStyle: AppTextStyles.bodyMd.copyWith(color: mutedText),
       ),
     );

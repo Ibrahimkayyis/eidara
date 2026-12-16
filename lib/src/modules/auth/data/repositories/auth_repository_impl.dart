@@ -36,11 +36,13 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Result<AuthUser>> registerWithEmail({
+    required String fullName,
     required String email,
     required String password,
   }) async {
     try {
       final user = await _dataSource.registerWithEmail(
+        fullName: fullName,
         email: email,
         password: password,
       );
@@ -65,6 +67,16 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final user = await _dataSource.signInWithApple();
       return Success(user);
+    } on Object catch (e) {
+      return ErrorResult(ErrorMapper.map(e));
+    }
+  }
+
+  @override
+  Future<Result<void>> sendPasswordResetEmail({required String email}) async {
+    try {
+      await _dataSource.sendPasswordResetEmail(email: email);
+      return const Success(null);
     } on Object catch (e) {
       return ErrorResult(ErrorMapper.map(e));
     }
