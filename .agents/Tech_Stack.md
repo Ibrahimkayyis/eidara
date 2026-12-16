@@ -38,7 +38,7 @@
 | Framework | Flutter 3.50 (Dart 3.14) via FVM | Dipilih |
 | Platform rilis | Android dan iOS | Dipilih (PRD Q-002) |
 | Arsitektur | Clean Architecture, feature-first | Dipilih |
-| State management | flutter_bloc (BLoC dan Cubit) | Dipilih |
+| State management | flutter_bloc (**Cubit-only**) | Dipilih (selaras `Rules.md`) |
 | Routing | auto_route | Dipilih |
 | Lokalisasi | slang (Indonesia dan Inggris) | Dipilih |
 | Dependency injection | get_it dan injectable | Dipilih |
@@ -90,7 +90,7 @@
 | Area | Pilihan | Status | Catatan |
 |---|---|---|---|
 | Arsitektur | Clean Architecture, feature-first (`data`, `domain`, `presentation` per fitur) | Dipilih | Struktur folder dan aliran dependensi dijelaskan di Architecture.md. |
-| State management | `flutter_bloc` (seri 9.x) dan `bloc` | Dipilih | **Cubit** untuk state sederhana (pengaturan, profil, katalog). **Bloc** untuk alur dengan event kompleks (sesi latihan aktif, timer istirahat). |
+| State management | `flutter_bloc` (seri 9.x) dan `bloc` | Dipilih | **Cubit-only** untuk seluruh state management fitur sesuai `Rules.md` (tidak membuat class `Bloc` berbasis event). |
 | Routing | `auto_route` (seri 11.x) | Dipilih | Membutuhkan generator kode (`auto_route_generator`). Rute dipakai bersama guard untuk login dan sesi. |
 | Lokalisasi | `slang` dan `slang_flutter` (seri 4.x) | Dipilih | Pakai generator bawaan lewat perintah `dart run slang`, **tanpa build_runner**. Bahasa: Indonesia dan Inggris (PRD FR-078). |
 | Dependency injection | `get_it` dan `injectable` | Dipilih | `injectable` mendaftarkan dependensi lewat anotasi dan dijalankan lewat `build_runner`. Opsi `lean_builder` bersifat eksperimental dan tidak diaktifkan. |
@@ -161,7 +161,8 @@ Status mengikuti legenda di bagian 1. Kolom "Terverifikasi" menyatakan apakah ge
 
 | Package | Fungsi | Status | Terverifikasi |
 |---|---|---|---|
-| `flutter_bloc`, `bloc` | State management (Cubit dan Bloc) | Dipilih | Ya, seri 9.x |
+| `flutter_bloc`, `bloc` | State management (**Cubit-only**) | Dipilih | Ya, seri 9.x |
+| `uuid` | Pembuatan stable ID saat offline (`ADR-006`) | Dipilih | [Verifikasi] |
 | `equatable` | Perbandingan nilai untuk state dan entity | Direkomendasikan | [Verifikasi] |
 | `get_it` | Service locator dan dependency injection | Dipilih | [Verifikasi versi] |
 | `injectable` dan `injectable_generator` | Registrasi get_it otomatis lewat anotasi | Dipilih | Ya, `injectable` 2.x dan generator 3.x (`build_runner` sebagai jalur default) |
@@ -315,7 +316,7 @@ Kerangka ini boleh dibuang setelah lulus; yang disimpan adalah pelajarannya (ver
 | `slang.yaml` | Menentukan lokasi berkas terjemahan dan keluaran; bahasa dasar Indonesia, bahasa kedua Inggris. |
 | `build.yaml` | Membatasi generator hanya pada direktori yang perlu agar build lebih cepat. |
 | Konfigurasi rahasia | Tidak ada rahasia di repositori. Berkas keystore dan sertifikat Apple disimpan di luar repositori. |
-| `.gitignore` | Mengecualikan berkas hasil generate bila tim memutuskan tidak meng-commit-nya [TBD]. |
+| `.gitignore` | Berkas hasil generate (`*.g.dart`, `*.freezed.dart`, `*.gr.dart`, `strings.g.dart`, `*.gen.dart`) **di-commit ke Git** agar clone dan CI langsung berjalan tanpa wajib `build_runner` terlebih dahulu. |
 
 ## 11. Pengujian dan Kualitas
 

@@ -11,7 +11,7 @@ Dokumen ini menjelaskan arsitektur aplikasi mobile Eidara, struktur folder, alir
 3. **Feature-first:** kode dikelompokkan per fitur di dalam `lib/src/modules/`, lalu per layer (`data`, `domain`, `presentation`). Komponen yang benar-benar lintas fitur ditempatkan di `core/` atau `shared/`.
 4. **Local-first:** Hive CE adalah penyimpanan utama lokal untuk data latihan. Operasi inti harus berhasil disimpan secara lokal sebelum aplikasi mencoba sinkronisasi cloud.
 5. **Cloud sebagai salinan tersinkron:** Cloud Firestore menyimpan salinan data pengguna untuk sinkronisasi lintas perangkat dan pemulihan setelah login di perangkat lain. UI dan domain tidak mengakses Firestore secara langsung.
-6. **Satu pintu akses data:** semua akses Hive CE dan Firestore melewati `DataSource` dan `Repository`. Cubit/Bloc hanya memanggil use case.
+6. **Satu pintu akses data:** semua akses Hive CE dan Firestore melewati `DataSource` dan `Repository`. Cubit hanya memanggil use case.
 7. **ID stabil dan operasi aman diulang:** setiap program, sesi, target mingguan, dan catatan perlindungan memiliki ID stabil. Sinkronisasi memakai ID dokumen yang sama agar retry tidak membuat duplikasi.
 8. **Konflik diselesaikan secara eksplisit:** untuk record yang sama digunakan kebijakan last-write-wins sesuai PRD FR-088. Perubahan pada record yang tidak berkonflik tidak boleh ikut tertimpa. Batas granularitas konflik dan masalah perbedaan jam perangkat diuji sebelum rilis.
 9. **Sesi memiliki status yang tegas:** sesi hanya `completed` setelah seluruh set/gerakan terencana selesai dan pengguna menekan tombol penyelesaian. Sesi yang dihentikan lebih awal disimpan sebagai `partial` beserta catatan; tidak boleh diam-diam dianggap selesai.
@@ -31,7 +31,7 @@ Versi package dipin saat inisialisasi proyek setelah diperiksa kompatibilitasnya
 |---|---|---|
 | Framework | Flutter 3.50 dan Dart 3.14 via FVM | UI dan logika aplikasi Android/iOS |
 | Arsitektur | Clean Architecture (Feature-First) | Pemisahan `presentation`, `domain`, dan `data` |
-| State management | `flutter_bloc` (Cubit dan Bloc) | State per layar dan alur kompleks |
+| State management | `flutter_bloc` (**Cubit-only**) | State per layar dan alur fitur (tanpa class `Bloc` berbasis event; selaras `Rules.md`) |
 | Service locator | `get_it` + `injectable` | Injeksi dependensi |
 | Routing | `auto_route` | Navigasi dan auth guard |
 | Lokalisasi | `slang`, `slang_flutter` | Bahasa Indonesia dan Inggris |
@@ -64,7 +64,7 @@ Versi package dipin saat inisialisasi proyek setelah diperiksa kompatibilitasnya
 | Analitik | `firebase_analytics` | Hanya setelah persetujuan eksplisit; dapat dinonaktifkan kembali |
 | Uji Bloc | `bloc_test`, `mocktail` | Unit test dan mock |
 | Uji Firestore | `fake_cloud_firestore` (opsional), Firebase Emulator Suite | Uji repository dan Security Rules |
-| ID stabil | `uuid` atau implementasi `IdGenerator` yang tervalidasi | **[Tambahan yang perlu dicatat di Tech Stack]** dibutuhkan untuk membuat ID saat offline tanpa meminta ID dari server |
+| ID stabil | `uuid` | Dipilih (`ADR-006`) untuk membuat ID stabil saat offline tanpa meminta ID dari server |
 
 **Tidak digunakan sebagai fondasi MVP:** Dio/REST client untuk data aplikasi (Firebase SDK digunakan langsung melalui datasource), `fpdart`, Cloud Messaging/push notification server, Firebase AI, dan Drift. Drift tetap menjadi alternatif evaluasi bila kebutuhan query/aggregasi Hive CE terlalu kompleks.
 
@@ -375,14 +375,14 @@ Contoh use case:
 - `CalculateWeeklyStreak`: memakai target mingguan efektif dan kebijakan kelayakan sesi yang ditetapkan di `Rules.md`.
 - `ExportWorkoutHistory`: menyusun CSV dari data lokal sehingga ekspor tetap dapat dilakukan tanpa internet.
 
-### 5.4 Cubit dan Bloc
+### 5.4 Cubit-Only State Management
 
-Gunakan Cubit untuk layar dengan alur sederhana; gunakan Bloc untuk alur dengan banyak event dan transisi yang saling memengaruhi.
+Seluruh state management fitur di Eidara menggunakan **Cubit** (selaras dengan `Rules.md` §1.6 & §6.1). Tidak digunakan class `Bloc` berbasis event.
 
-| Jenis | Dipakai untuk | Contoh |
+| Cakupan | Dipakai untuk | Contoh |
 |---|---|---|
-| Cubit | Load/filter/update sederhana | `ProfileCubit`, `SettingsCubit`, `CatalogCubit`, `ProgramsCubit`, `ProgressCubit`, `StreakCubit` |
-| Bloc | Lifecycle dan event kompleks | `WorkoutBloc`, `RestTimerBloc`, `SyncStatusBloc` bila status global memerlukan banyak event |
+| Layar sederhana | Load/filter/update | `ProfileCubit`, `SettingsCubit`, `CatalogCubit`, `ProgramsCubit`, `ProgressCubit`, `StreakCubit` |
+| Alur kompleks | Lifecycle sesi, timer, sinkronisasi | `WorkoutCubit`, `RestTimerCubit`, `SyncStatusCubit` |
 
 State dibuat immutable dengan Freezed. State layar minimal membedakan `initial`, `loading`, `success/data`, `empty`, dan `failure`. Data yang tersimpan lokal dapat memiliki metadata `syncStatus` terpisah dari status konten.
 
@@ -654,15 +654,15 @@ Semua rumus perhitungan ditempatkan pada domain service/use case Dart murni dan 
 
 ## 7. State Management
 
-1. Satu Cubit/Bloc per layar atau alur yang memiliki lifecycle jelas; jangan membuat Cubit global tanpa kebutuhan.
-2. Cubit/Bloc hanya memanggil use case. Dilarang memanggil Hive, Firestore, atau datasource secara langsung.
-3. `WorkoutBloc` menangani event sesi: mulai sesi, ubah input set, tandai set selesai, tambah/hapus set, lewati gerakan, mulai/jeda/lewati timer, selesai, dan simpan parsial.
-4. `RestTimerBloc` boleh dipisah bila timer dan lifecycle notifikasi perlu digunakan lintas layar; sumber waktu tetap timestamp, bukan counter UI.
+1. **Cubit-only:** seluruh state management fitur menggunakan Cubit (selaras `Rules.md`). Satu Cubit per layar atau alur yang memiliki lifecycle jelas; jangan membuat Cubit global tanpa kebutuhan.
+2. Cubit hanya memanggil use case. Dilarang memanggil Hive, Firestore, atau datasource secara langsung.
+3. `WorkoutCubit` menangani alur sesi: mulai sesi, ubah input set, tandai set selesai, tambah/hapus set, lewati gerakan, mulai/jeda/lewati timer, selesai, dan simpan parsial.
+4. `RestTimerCubit` boleh dipisah bila timer dan lifecycle notifikasi perlu digunakan lintas layar; sumber waktu tetap timestamp, bukan counter UI.
 5. `ProgressCubit` memanggil use case perhitungan dan dapat memuat ulang saat workout baru disimpan.
 6. `StreakCubit` membaca ringkasan streak dari domain use case; jangan menghitung streak di widget.
-7. `SyncStatusCubit/Bloc` menampilkan status offline/syncing/pending/error secara global tanpa menghalangi alur pencatatan lokal.
+7. `SyncStatusCubit` menampilkan status offline/syncing/pending/error secara global tanpa menghalangi alur pencatatan lokal.
 8. Tombol aksi yang dapat memicu operasi ganda dikunci selama proses lokal sedang berjalan. Operasi cloud retry tetap aman karena ID stabil.
-9. `AppBlocObserver` hanya mencatat nama event/state yang aman; hindari dump seluruh state karena dapat berisi beban, repetisi, profil, atau catatan pengguna.
+9. `AppBlocObserver` hanya mencatat nama Cubit/state yang aman; hindari dump seluruh state karena dapat berisi beban, repetisi, profil, atau catatan pengguna.
 
 ## 8. Penanganan Error dan Keadaan Offline
 
@@ -776,7 +776,7 @@ Prinsip utama: **kegagalan sinkronisasi bukan kegagalan menyimpan latihan secara
 | ADR-003 | Kelayakan sesi parsial untuk konsistensi/streak | **TBD — PRD Q-024** | Sesi parsial wajib disimpan; aturan hitungan kehadiran belum boleh diasumsikan. Tetapkan di Rules.md. |
 | ADR-004 | Aktivasi/reset kuota perlindungan streak | **TBD — PRD Q-025** | Maksimal tiga kali per bulan sudah ditetapkan; reset, aktivasi, dan cakupan satu penggunaan harus ditulis di Rules.md. |
 | ADR-005 | Penghapusan seluruh data Firestore | **TBD** | Firestore tidak cascade-delete subcollection. Putuskan client-side paginated deletion atau backend tepercaya/Cloud Function; uji proses terputus. |
-| ADR-006 | ID generator untuk record offline | Direkomendasikan | Tambahkan package `uuid` atau tetapkan implementasi `IdGenerator` yang bisa membuat ID stabil tanpa jaringan; selaraskan Tech Stack. |
+| ADR-006 | ID generator untuk record offline | Dipilih (`uuid`) | Package `uuid` ditambahkan ke Tech Stack dan dipakai melalui abstraksi `IdGenerator` untuk membuat ID stabil tanpa jaringan. |
 | ADR-007 | Detail agregat/index Progress di Hive | Draft | Uji query 1–2 tahun data latihan; indeks hanya cache yang dapat dibangun ulang dari workout records. |
 | ADR-008 | `material_ui` | Dipilih bersyarat | Pertahankan jika walking skeleton lulus validasi Flutter 3.50, slang, aksesibilitas, shimmer, dan package UI terkait. |
 | ADR-009 | Skema cloud Firestore final | Draft | Finalisasi field dan Security Rules setelah semua domain model serta strategi penghapusan akun ditetapkan. |

@@ -1,0 +1,71 @@
+{
+  "app": {
+    "name": "Eidara",
+    "tagline": "BECOME WHO\nYOU CHOOSE\nTO BE.",
+    "subtitle": "Gym training guide & progress tracker — Walking Skeleton"
+  },
+  "common": {
+    "loading": "Loading...",
+    "retry": "Retry",
+    "logout": "Sign Out",
+    "devBadge": "DEV",
+    "prodBadge": "PROD"
+  },
+  "settings": {
+    "title": "Theme & Language",
+    "themeLabel": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "languageLabel": "Language",
+    "langId": "Indonesia",
+    "langEn": "English"
+  },
+  "auth": {
+    "title": "SIGN IN TO EIDARA",
+    "subtitle": "Sign in to sync your training programs and workout history.",
+    "emailLabel": "Email",
+    "emailHint": "name@email.com",
+    "passwordLabel": "Password",
+    "passwordHint": "At least 6 characters",
+    "signIn": "Sign In",
+    "register": "Create Account",
+    "switchToRegister": "Don't have an account? Register",
+    "switchToSignIn": "Already have an account? Sign In",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithApple": "Continue with Apple",
+    "invalidEmail": "Please enter a valid email address.",
+    "invalidPassword": "Password must be at least 6 characters.",
+    "authFailed": "Authentication failed. Please check your connection or credentials.",
+    "signedInAs": "Signed in as: $email"
+  },
+  "diagnostics": {
+    "title": "STACK VALIDATION",
+    "subtitle": "End-to-end Walking Skeleton verification before building P0 features.",
+    "shimmerTitle": "UI, ScreenUtil & Shimmer",
+    "shimmerToggle": "Toggle Shimmer Skeleton",
+    "hiveTitle": "Hive CE Local-First",
+    "hiveDescription": "Save session aggregate + sets with stable ID, awaited write, and flush().",
+    "hiveSave": "Save & Flush Test Session",
+    "hiveReload": "Reload from Hive",
+    "hiveEmpty": "No local test records in Hive CE for this account yet.",
+    "hiveSaved": "Saved locally: $count records (latest: $id)",
+    "firestoreTitle": "Firestore Offline Sync",
+    "firestoreDescription": "Write a doc to users/{uid}/diagnostics/{id}. Test in airplane mode then reconnect.",
+    "firestoreWrite": "Write Test Document",
+    "firestoreStatus": "Last status: $status",
+    "timerTitle": "Rest Timer & Local Notifications",
+    "timerDescription": "Timestamp-based timer (restEndsAtUtc) + 15-second local notification.",
+    "timerStart": "Start 15s Timer",
+    "timerCancel": "Cancel Timer",
+    "timerRemaining": "Remaining: $seconds s",
+    "timerIdle": "Timer idle",
+    "timerDone": "Rest time complete!",
+    "timerPermissionDenied": "Notification permission denied; in-app countdown remains active.",
+    "crashlyticsTitle": "Firebase Crashlytics",
+    "crashlyticsDescription": "Send a non-fatal error or test crash to Firebase console (DEV only).",
+    "crashlyticsNonFatal": "Send Non-Fatal Error",
+    "crashlyticsTestCrash": "Trigger Test Crash",
+    "crashlyticsSent": "Non-fatal error sent to Crashlytics."
+  }
+}

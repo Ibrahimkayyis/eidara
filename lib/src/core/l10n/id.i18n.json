@@ -1,0 +1,71 @@
+{
+  "app": {
+    "name": "Eidara",
+    "tagline": "BECOME WHO\nYOU CHOOSE\nTO BE.",
+    "subtitle": "Panduan latihan gym & pelacak progres — Walking Skeleton"
+  },
+  "common": {
+    "loading": "Memuat...",
+    "retry": "Coba Lagi",
+    "logout": "Keluar",
+    "devBadge": "DEV",
+    "prodBadge": "PROD"
+  },
+  "settings": {
+    "title": "Tema & Bahasa",
+    "themeLabel": "Tema",
+    "themeSystem": "Sistem",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "languageLabel": "Bahasa",
+    "langId": "Indonesia",
+    "langEn": "English"
+  },
+  "auth": {
+    "title": "MASUK KE EIDARA",
+    "subtitle": "Masuk untuk memulihkan program dan riwayat latihan Anda.",
+    "emailLabel": "Email",
+    "emailHint": "nama@email.com",
+    "passwordLabel": "Kata Sandi",
+    "passwordHint": "Minimal 6 karakter",
+    "signIn": "Masuk",
+    "register": "Daftar Akun Baru",
+    "switchToRegister": "Belum punya akun? Daftar",
+    "switchToSignIn": "Sudah punya akun? Masuk",
+    "continueWithGoogle": "Lanjutkan dengan Google",
+    "continueWithApple": "Lanjutkan dengan Apple",
+    "invalidEmail": "Format email tidak valid.",
+    "invalidPassword": "Kata sandi minimal 6 karakter.",
+    "authFailed": "Autentikasi gagal. Periksa koneksi atau kredensial Anda.",
+    "signedInAs": "Masuk sebagai: $email"
+  },
+  "diagnostics": {
+    "title": "VALIDASI STACK",
+    "subtitle": "Verifikasi end-to-end Walking Skeleton sebelum pengembangan fitur P0.",
+    "shimmerTitle": "UI, ScreenUtil & Shimmer",
+    "shimmerToggle": "Toggle Skeleton Shimmer",
+    "hiveTitle": "Hive CE Local-First",
+    "hiveDescription": "Simpan aggregate sesi + set dengan stable ID, await write, dan flush().",
+    "hiveSave": "Simpan & Flush Sesi Uji",
+    "hiveReload": "Baca Ulang dari Hive",
+    "hiveEmpty": "Belum ada record uji di Hive CE untuk akun ini.",
+    "hiveSaved": "Tersimpan lokal: $count record (terakhir: $id)",
+    "firestoreTitle": "Firestore Offline Sync",
+    "firestoreDescription": "Tulis dokumen ke users/{uid}/diagnostics/{id}. Uji dalam mode pesawat lalu online kembali.",
+    "firestoreWrite": "Tulis Dokumen Uji",
+    "firestoreStatus": "Status terakhir: $status",
+    "timerTitle": "Timer Istirahat & Notifikasi Lokal",
+    "timerDescription": "Timer berbasis timestamp (restEndsAtUtc) + jadwal notifikasi lokal 15 detik.",
+    "timerStart": "Mulai Timer 15 Detik",
+    "timerCancel": "Batalkan Timer",
+    "timerRemaining": "Sisa waktu: $seconds detik",
+    "timerIdle": "Timer tidak aktif",
+    "timerDone": "Waktu istirahat selesai!",
+    "timerPermissionDenied": "Izin notifikasi ditolak; countdown dalam aplikasi tetap aktif.",
+    "crashlyticsTitle": "Firebase Crashlytics",
+    "crashlyticsDescription": "Kirim laporan error non-fatal atau test crash ke konsol Firebase (khusus DEV).",
+    "crashlyticsNonFatal": "Kirim Non-Fatal Error",
+    "crashlyticsTestCrash": "Picu Test Crash",
+    "crashlyticsSent": "Laporan non-fatal berhasil dikirim ke Crashlytics."
+  }
+}

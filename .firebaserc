@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "default": "eidara-app-dev",
+    "dev": "eidara-app-dev",
+    "prod": "eidara-app-prod"
+  },
+  "targets": {},
+  "etags": {}
+}

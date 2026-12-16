@@ -3,27 +3,34 @@ import 'package:material_ui/material_ui.dart';
 
 /// Typographic hierarchy derived from `DESIGN.md`.
 ///
-/// Uses system sans-serif fallbacks until custom/substitute font assets
-/// (e.g., Bebas Neue / Inter) are bundled in `assets/fonts/`.
+/// Uses open-source Nike substitutes bundled offline in `assets/fonts/`:
+/// - [displayFamily]: `BebasNeue` (display campaign substitute for Nike Futura ND)
+/// - [uiFamily]: `Inter` (UI & body substitute for Helvetica Now)
 abstract final class AppTextStyles {
+  static const String displayFamily = 'BebasNeue';
+  static const String uiFamily = 'Inter';
+
   static const TextStyle displayCampaign = TextStyle(
+    fontFamily: displayFamily,
     fontSize: 96,
     fontWeight: FontWeight.w500,
     height: 0.9,
-    letterSpacing: 0,
+    letterSpacing: -0.48,
     color: AppColors.ink,
   );
 
   /// Mobile-scaled campaign display (48px at 0.9 line-height per `DESIGN.md`).
   static const TextStyle displayCampaignMobile = TextStyle(
+    fontFamily: displayFamily,
     fontSize: 48,
     fontWeight: FontWeight.w500,
     height: 0.9,
-    letterSpacing: 0,
+    letterSpacing: -0.24,
     color: AppColors.ink,
   );
 
   static const TextStyle headingXl = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 32,
     fontWeight: FontWeight.w500,
     height: 1.2,
@@ -32,6 +39,7 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle headingLg = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 24,
     fontWeight: FontWeight.w500,
     height: 1.2,
@@ -40,6 +48,7 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle headingMd = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 16,
     fontWeight: FontWeight.w500,
     height: 1.75,
@@ -48,6 +57,7 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle bodyMd = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 16,
     fontWeight: FontWeight.w400,
     height: 1.5,
@@ -56,6 +66,7 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle bodyStrong = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 16,
     fontWeight: FontWeight.w500,
     height: 1.5,
@@ -64,6 +75,7 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle buttonLg = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 24,
     fontWeight: FontWeight.w500,
     height: 1.2,
@@ -72,6 +84,7 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle buttonMd = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 16,
     fontWeight: FontWeight.w500,
     height: 1.5,
@@ -80,6 +93,7 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle buttonSm = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 14,
     fontWeight: FontWeight.w500,
     height: 1.5,
@@ -88,6 +102,7 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle linkMd = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 16,
     fontWeight: FontWeight.w500,
     height: 1.75,
@@ -97,6 +112,7 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle captionMd = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 14,
     fontWeight: FontWeight.w500,
     height: 1.5,
@@ -105,6 +121,7 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle captionSm = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 12,
     fontWeight: FontWeight.w500,
     height: 1.5,
@@ -113,6 +130,7 @@ abstract final class AppTextStyles {
   );
 
   static const TextStyle utilityXs = TextStyle(
+    fontFamily: uiFamily,
     fontSize: 9,
     fontWeight: FontWeight.w500,
     height: 1.75,
@@ -120,7 +138,10 @@ abstract final class AppTextStyles {
     color: AppColors.mute,
   );
 
-  static TextTheme textTheme({required Color primaryText, required Color mutedText}) {
+  static TextTheme textTheme({
+    required Color primaryText,
+    required Color mutedText,
+  }) {
     return TextTheme(
       displayLarge: displayCampaignMobile.copyWith(color: primaryText),
       headlineLarge: headingXl.copyWith(color: primaryText),
