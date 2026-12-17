@@ -56,7 +56,8 @@ class AuthCubit extends Cubit<AuthState> {
           emit(const AuthState.unauthenticated());
         }
       },
-      error: (failure) => emit(AuthState.failure(failure.message)),
+      error: (failure) =>
+          emit(AuthState.failure(failure.message, code: failure.code)),
     );
   }
 
@@ -72,7 +73,8 @@ class AuthCubit extends Cubit<AuthState> {
     if (isClosed) return;
     result.when(
       success: (user) => emit(AuthState.authenticated(user)),
-      error: (failure) => emit(AuthState.failure(failure.message)),
+      error: (failure) =>
+          emit(AuthState.failure(failure.message, code: failure.code)),
     );
   }
 
@@ -93,7 +95,8 @@ class AuthCubit extends Cubit<AuthState> {
     if (isClosed) return;
     result.when(
       success: (user) => emit(AuthState.authenticated(user)),
-      error: (failure) => emit(AuthState.failure(failure.message)),
+      error: (failure) =>
+          emit(AuthState.failure(failure.message, code: failure.code)),
     );
   }
 
@@ -104,7 +107,13 @@ class AuthCubit extends Cubit<AuthState> {
     if (isClosed) return;
     result.when(
       success: (user) => emit(AuthState.authenticated(user)),
-      error: (failure) => emit(AuthState.failure(failure.message)),
+      error: (failure) {
+        if (failure.code == 'canceled') {
+          emit(const AuthState.initial());
+          return;
+        }
+        emit(AuthState.failure(failure.message, code: failure.code));
+      },
     );
   }
 
@@ -115,7 +124,13 @@ class AuthCubit extends Cubit<AuthState> {
     if (isClosed) return;
     result.when(
       success: (user) => emit(AuthState.authenticated(user)),
-      error: (failure) => emit(AuthState.failure(failure.message)),
+      error: (failure) {
+        if (failure.code == 'canceled') {
+          emit(const AuthState.initial());
+          return;
+        }
+        emit(AuthState.failure(failure.message, code: failure.code));
+      },
     );
   }
 
@@ -126,7 +141,8 @@ class AuthCubit extends Cubit<AuthState> {
     if (isClosed) return;
     result.when(
       success: (_) => emit(const AuthState.unauthenticated()),
-      error: (failure) => emit(AuthState.failure(failure.message)),
+      error: (failure) =>
+          emit(AuthState.failure(failure.message, code: failure.code)),
     );
   }
 

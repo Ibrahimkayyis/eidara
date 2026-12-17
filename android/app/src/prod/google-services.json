@@ -12,7 +12,20 @@
           "package_name": "com.ibrahimkayyis.eidara"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "310661431142-ij3lonlh9g644sl9nprcpnaubrddnel5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ibrahimkayyis.eidara",
+            "certificate_hash": "367c92b1db4090c6fc29841490609061af1961e5"
+          }
+        },
+        {
+          "client_id": "310661431142-q605dj5p9v9g2ojjjhjcvl14j64jb3ou.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAbnweMyHopEl6UxIS2CKpJNalQG1W8X34"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "310661431142-q605dj5p9v9g2ojjjhjcvl14j64jb3ou.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "310661431142-cvdtqf38pvtje3q0qb2dtljt2f5732vo.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ibrahimkayyis.eidara"
+              }
+            }
+          ]
         }
       }
     }

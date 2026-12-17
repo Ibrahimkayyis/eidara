@@ -74,7 +74,20 @@
     "authFailed": "Email atau kata sandi tidak sesuai. Silakan coba lagi.",
     "forgotPasswordComingSoon": "Halaman reset kata sandi segera tersedia.",
     "createAccountComingSoon": "Halaman pendaftaran akun segera tersedia.",
-    "signedInAs": "Masuk sebagai: $email"
+    "signedInAs": "Masuk sebagai: $email",
+    "errors": {
+      "invalidCredential": "Email atau kata sandi tidak sesuai. Silakan coba lagi.",
+      "emailAlreadyInUse": "Email ini sudah terdaftar. Silakan masuk atau reset kata sandi.",
+      "weakPassword": "Kata sandi terlalu lemah. Gunakan minimal 8 karakter dengan kombinasi yang lebih kuat.",
+      "invalidEmail": "Format email tidak valid.",
+      "networkError": "Tidak ada koneksi internet. Login pertama dan reset kata sandi memerlukan internet.",
+      "tooManyRequests": "Terlalu banyak percobaan. Silakan tunggu beberapa menit lalu coba lagi.",
+      "userDisabled": "Akun ini dinonaktifkan. Hubungi dukungan untuk bantuan lebih lanjut.",
+      "accountExistsWithDifferentCredential": "Email ini sudah terhubung dengan metode masuk lain. Gunakan metode masuk sebelumnya.",
+      "unsupportedPlatform": "Masuk dengan Apple hanya tersedia pada perangkat Apple (iOS).",
+      "googleConfigError": "Konfigurasi Google Sign-In belum lengkap. Silakan coba lagi nanti.",
+      "generic": "Autentikasi gagal. Silakan coba lagi."
+    }
   },
   "diagnostics": {
     "title": "VALIDASI STACK",

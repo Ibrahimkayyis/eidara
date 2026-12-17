@@ -10,5 +10,6 @@ abstract class ResetPasswordState with _$ResetPasswordState {
     @Default(0) int cooldownSeconds,
     String? sentEmail,
     String? errorMessage,
+    String? errorCode,
   }) = _ResetPasswordState;
 }

@@ -28,6 +28,7 @@ class AuthRepositoryImpl implements AuthRepository {
         email: email,
         password: password,
       );
+      await _openUserNamespaceIfReady(user.uid);
       return Success(user);
     } on Object catch (e) {
       return ErrorResult(ErrorMapper.map(e));
@@ -46,6 +47,7 @@ class AuthRepositoryImpl implements AuthRepository {
         email: email,
         password: password,
       );
+      await _openUserNamespaceIfReady(user.uid);
       return Success(user);
     } on Object catch (e) {
       return ErrorResult(ErrorMapper.map(e));
@@ -56,6 +58,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Result<AuthUser>> signInWithGoogle() async {
     try {
       final user = await _dataSource.signInWithGoogle();
+      await _openUserNamespaceIfReady(user.uid);
       return Success(user);
     } on Object catch (e) {
       return ErrorResult(ErrorMapper.map(e));
@@ -66,6 +69,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Result<AuthUser>> signInWithApple() async {
     try {
       final user = await _dataSource.signInWithApple();
+      await _openUserNamespaceIfReady(user.uid);
       return Success(user);
     } on Object catch (e) {
       return ErrorResult(ErrorMapper.map(e));
@@ -87,12 +91,17 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final activeUid = _dataSource.currentUser?.uid;
       await _dataSource.signOut();
-      if (activeUid != null) {
+      if (activeUid != null && HiveInitializer.isInitialized) {
         await HiveInitializer.closeUserBoxes(activeUid);
       }
       return const Success(null);
     } on Object catch (e) {
       return ErrorResult(ErrorMapper.map(e));
     }
+  }
+
+  Future<void> _openUserNamespaceIfReady(String uid) async {
+    if (!HiveInitializer.isInitialized) return;
+    await HiveInitializer.openUserWorkoutsBox(uid);
   }
 }

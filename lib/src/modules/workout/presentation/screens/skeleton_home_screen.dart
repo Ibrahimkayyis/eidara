@@ -141,7 +141,11 @@ class _SkeletonHomeViewState extends State<_SkeletonHomeView>
                       if (user?.email != null) ...[
                         const SizedBox(height: AppSpacing.sm),
                         Text(
-                          t.auth.signedInAs(email: user!.email!),
+                          t.auth.signedInAs(
+                            email: user!.displayName?.isNotEmpty ?? false
+                                ? '${user.displayName} (${user.email!})'
+                                : user.email!,
+                          ),
                           style: theme.textTheme.titleMedium,
                         ),
                       ],

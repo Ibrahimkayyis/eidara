@@ -157,6 +157,7 @@ class _Translations$auth$en extends Translations$auth$id {
 	@override String get forgotPasswordComingSoon => 'Password reset screen is coming soon.';
 	@override String get createAccountComingSoon => 'Registration screen is coming soon.';
 	@override String signedInAs({required Object email}) => 'Signed in as: ${email}';
+	@override late final _Translations$auth$errors$en errors = _Translations$auth$errors$en._(_root);
 }
 
 // Path: diagnostics
@@ -193,6 +194,26 @@ class _Translations$diagnostics$en extends Translations$diagnostics$id {
 	@override String get crashlyticsNonFatal => 'Send Non-Fatal Error';
 	@override String get crashlyticsTestCrash => 'Trigger Test Crash';
 	@override String get crashlyticsSent => 'Non-fatal error sent to Crashlytics.';
+}
+
+// Path: auth.errors
+class _Translations$auth$errors$en extends Translations$auth$errors$id {
+	_Translations$auth$errors$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get invalidCredential => 'Email or password is incorrect. Please try again.';
+	@override String get emailAlreadyInUse => 'This email is already registered. Please sign in or reset your password.';
+	@override String get weakPassword => 'Password is too weak. Use at least 8 characters with a stronger mix.';
+	@override String get invalidEmail => 'Please enter a valid email address.';
+	@override String get networkError => 'No internet connection. First-time sign-in and password reset require internet.';
+	@override String get tooManyRequests => 'Too many attempts. Please wait a few minutes and try again.';
+	@override String get userDisabled => 'This account has been disabled. Contact support for assistance.';
+	@override String get accountExistsWithDifferentCredential => 'This email is already linked to another sign-in method. Use your previous method.';
+	@override String get unsupportedPlatform => 'Sign in with Apple is only available on Apple (iOS) devices.';
+	@override String get googleConfigError => 'Google Sign-In configuration is incomplete. Please try again later.';
+	@override String get generic => 'Authentication failed. Please try again.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -270,6 +291,17 @@ extension on TranslationsEn {
 			'auth.forgotPasswordComingSoon' => 'Password reset screen is coming soon.',
 			'auth.createAccountComingSoon' => 'Registration screen is coming soon.',
 			'auth.signedInAs' => ({required Object email}) => 'Signed in as: ${email}',
+			'auth.errors.invalidCredential' => 'Email or password is incorrect. Please try again.',
+			'auth.errors.emailAlreadyInUse' => 'This email is already registered. Please sign in or reset your password.',
+			'auth.errors.weakPassword' => 'Password is too weak. Use at least 8 characters with a stronger mix.',
+			'auth.errors.invalidEmail' => 'Please enter a valid email address.',
+			'auth.errors.networkError' => 'No internet connection. First-time sign-in and password reset require internet.',
+			'auth.errors.tooManyRequests' => 'Too many attempts. Please wait a few minutes and try again.',
+			'auth.errors.userDisabled' => 'This account has been disabled. Contact support for assistance.',
+			'auth.errors.accountExistsWithDifferentCredential' => 'This email is already linked to another sign-in method. Use your previous method.',
+			'auth.errors.unsupportedPlatform' => 'Sign in with Apple is only available on Apple (iOS) devices.',
+			'auth.errors.googleConfigError' => 'Google Sign-In configuration is incomplete. Please try again later.',
+			'auth.errors.generic' => 'Authentication failed. Please try again.',
 			'diagnostics.title' => 'STACK VALIDATION',
 			'diagnostics.subtitle' => 'End-to-end Walking Skeleton verification before building P0 features.',
 			'diagnostics.shimmerTitle' => 'UI, ScreenUtil & Shimmer',

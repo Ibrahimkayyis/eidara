@@ -140,6 +140,23 @@ void main() {
     );
 
     blocTest<AuthCubit, AuthState>(
+      'signInWithGoogle returns cleanly to initial when user cancels picker',
+      setUp: () {
+        when(() => authRepository.signInWithGoogle()).thenAnswer(
+          (_) async => const ErrorResult(
+            AuthenticationFailure(
+              message: 'Google sign-in was cancelled.',
+              code: 'canceled',
+            ),
+          ),
+        );
+      },
+      build: () => AuthCubit.fromRepository(authRepository),
+      act: (cubit) => cubit.signInWithGoogle(),
+      expect: () => const [AuthState.loading(), AuthState.initial()],
+    );
+
+    blocTest<AuthCubit, AuthState>(
       'signInWithApple emits [loading, authenticated]',
       setUp: () {
         when(() => authRepository.signInWithApple())

@@ -10,6 +10,7 @@ import 'package:eidara/src/core/theme/app_text_styles.dart';
 import 'package:eidara/src/modules/auth/domain/repositories/auth_repository.dart';
 import 'package:eidara/src/modules/auth/presentation/cubit/reset_password_cubit.dart';
 import 'package:eidara/src/modules/auth/presentation/cubit/reset_password_state.dart';
+import 'package:eidara/src/modules/auth/presentation/utils/auth_error_localizer.dart';
 import 'package:eidara/src/modules/auth/presentation/widgets/auth_error_banner.dart';
 import 'package:eidara/src/modules/auth/presentation/widgets/auth_inline_link.dart';
 import 'package:eidara/src/modules/auth/presentation/widgets/auth_text_field.dart';
@@ -183,7 +184,13 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
                             // Inline error banner
                             if (state.errorMessage case final message?) ...[
-                              AuthErrorBanner(message: message),
+                              AuthErrorBanner(
+                                message: AuthErrorLocalizer.resolve(
+                                  t,
+                                  code: state.errorCode,
+                                  fallbackMessage: message,
+                                ),
+                              ),
                               const SizedBox(height: AppSpacing.lg),
                             ],
 

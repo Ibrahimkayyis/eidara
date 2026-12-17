@@ -9,5 +9,5 @@ sealed class AuthState with _$AuthState {
   const factory AuthState.loading() = AuthLoading;
   const factory AuthState.authenticated(AuthUser user) = AuthAuthenticated;
   const factory AuthState.unauthenticated() = AuthUnauthenticated;
-  const factory AuthState.failure(String message) = AuthError;
+  const factory AuthState.failure(String message, {String? code}) = AuthError;
 }

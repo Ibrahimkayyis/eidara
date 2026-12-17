@@ -9,6 +9,7 @@ import 'package:eidara/src/core/theme/app_text_styles.dart';
 import 'package:eidara/src/modules/auth/domain/repositories/auth_repository.dart';
 import 'package:eidara/src/modules/auth/presentation/cubit/auth_cubit.dart';
 import 'package:eidara/src/modules/auth/presentation/cubit/auth_state.dart';
+import 'package:eidara/src/modules/auth/presentation/utils/auth_error_localizer.dart';
 import 'package:eidara/src/modules/auth/presentation/widgets/auth_divider.dart';
 import 'package:eidara/src/modules/auth/presentation/widgets/auth_error_banner.dart';
 import 'package:eidara/src/modules/auth/presentation/widgets/auth_inline_link.dart';
@@ -219,7 +220,13 @@ class _RegisterViewState extends State<RegisterView> {
 
                             // Inline error feedback
                             if (state is AuthError) ...[
-                              AuthErrorBanner(message: state.message),
+                              AuthErrorBanner(
+                                message: AuthErrorLocalizer.resolve(
+                                  t,
+                                  code: state.code,
+                                  fallbackMessage: state.message,
+                                ),
+                              ),
                               const SizedBox(height: AppSpacing.md),
                             ],
 

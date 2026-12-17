@@ -41,7 +41,7 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
     if (state.isLoading) return;
 
     final trimmedEmail = email.trim();
-    emit(state.copyWith(isLoading: true, errorMessage: null));
+    emit(state.copyWith(isLoading: true, errorMessage: null, errorCode: null));
 
     final result = await _sendPasswordResetEmail(
       SendPasswordResetEmailParams(email: trimmedEmail),
@@ -57,12 +57,19 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
             sentEmail: trimmedEmail,
             cooldownSeconds: initialCooldownSeconds,
             errorMessage: null,
+            errorCode: null,
           ),
         );
         _startCooldownTimer();
       },
       error: (failure) {
-        emit(state.copyWith(isLoading: false, errorMessage: failure.message));
+        emit(
+          state.copyWith(
+            isLoading: false,
+            errorMessage: failure.message,
+            errorCode: failure.code,
+          ),
+        );
       },
     );
   }
@@ -74,8 +81,8 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
   }
 
   void clearError() {
-    if (state.errorMessage != null) {
-      emit(state.copyWith(errorMessage: null));
+    if (state.errorMessage != null || state.errorCode != null) {
+      emit(state.copyWith(errorMessage: null, errorCode: null));
     }
   }
 
