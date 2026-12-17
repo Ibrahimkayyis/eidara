@@ -80,7 +80,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i849.LocalNotificationService>(
       () => _i849.LocalNotificationService(),
     );
+    gh.lazySingleton<_i669.FirebaseAuthDataSource>(
+      () => _i669.FirebaseAuthDataSource(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+      ),
+    );
     gh.lazySingleton<_i1.IdGenerator>(() => const _i1.UuidGenerator());
+    gh.lazySingleton<_i547.AuthRepository>(
+      () => _i180.AuthRepositoryImpl(gh<_i669.FirebaseAuthDataSource>()),
+    );
     gh.lazySingleton<_i365.SkeletonDiagnosticsRepository>(
       () => _i424.SkeletonDiagnosticsRepositoryImpl(
         gh<_i974.FirebaseFirestore>(),
@@ -93,15 +102,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i262.PreferencesService>(
       () => _i262.PreferencesService(gh<_i460.SharedPreferences>()),
-    );
-    gh.lazySingleton<_i669.FirebaseAuthDataSource>(
-      () => _i669.FirebaseAuthDataSource(gh<_i59.FirebaseAuth>()),
-    );
-    gh.lazySingleton<_i662.AppSettingsCubit>(
-      () => _i662.AppSettingsCubit(gh<_i262.PreferencesService>()),
-    );
-    gh.lazySingleton<_i547.AuthRepository>(
-      () => _i180.AuthRepositoryImpl(gh<_i669.FirebaseAuthDataSource>()),
     );
     gh.factory<_i186.SkeletonDiagnosticsCubit>(
       () => _i186.SkeletonDiagnosticsCubit(
@@ -138,6 +138,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i1000.SignOut>(
       () => authInjectionModule.signOut(gh<_i547.AuthRepository>()),
+    );
+    gh.lazySingleton<_i662.AppSettingsCubit>(
+      () => _i662.AppSettingsCubit(gh<_i262.PreferencesService>()),
     );
     gh.factory<_i24.SplashCubit>(
       () => _i24.SplashCubit(gh<_i799.CheckAuthSession>()),

@@ -9,6 +9,10 @@ class HiveInitializer {
   HiveInitializer._();
 
   static bool _initialized = false;
+  static String? _activeUserUid;
+
+  static bool get isInitialized => _initialized;
+  static String? get activeUserUid => _activeUserUid;
 
   static Future<void> initialize({String? testDirectoryPath}) async {
     if (_initialized) return;
@@ -33,11 +37,19 @@ class HiveInitializer {
   /// Resets initialization flag in tests after `Hive.close()`.
   static void resetForTesting() {
     _initialized = false;
+    _activeUserUid = null;
   }
 
+  /// Opens the UID-scoped workouts box, strictly closing any previously
+  /// opened user's namespace first (`Rules.md` account isolation).
   static Future<Box<SkeletonWorkoutLocalModel>> openUserWorkoutsBox(
     String uid,
   ) async {
+    final previousUid = _activeUserUid;
+    if (previousUid != null && previousUid != uid) {
+      await closeUserBoxes(previousUid);
+    }
+
     final name = HiveBoxNames.forUser(
       uid: uid,
       boxSuffix: HiveBoxNames.workoutsSuffix,
@@ -46,6 +58,7 @@ class HiveInitializer {
         ? Hive.box<SkeletonWorkoutLocalModel>(name)
         : await Hive.openBox<SkeletonWorkoutLocalModel>(name);
     await HiveSchemaMigrator.migrateSkeletonWorkouts(box);
+    _activeUserUid = uid;
     return box;
   }
 
@@ -56,6 +69,9 @@ class HiveInitializer {
     );
     if (Hive.isBoxOpen(name)) {
       await Hive.box<SkeletonWorkoutLocalModel>(name).close();
+    }
+    if (_activeUserUid == uid) {
+      _activeUserUid = null;
     }
   }
 }

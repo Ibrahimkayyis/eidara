@@ -293,6 +293,8 @@ class Translations$auth$id {
 
 	/// id: 'Masuk sebagai: $email'
 	String signedInAs({required Object email}) => 'Masuk sebagai: ${email}';
+
+	late final Translations$auth$errors$id errors = Translations$auth$errors$id.internal(_root);
 }
 
 // Path: diagnostics
@@ -385,6 +387,48 @@ class Translations$diagnostics$id {
 	String get crashlyticsSent => 'Laporan non-fatal berhasil dikirim ke Crashlytics.';
 }
 
+// Path: auth.errors
+class Translations$auth$errors$id {
+	Translations$auth$errors$id.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// id: 'Email atau kata sandi tidak sesuai. Silakan coba lagi.'
+	String get invalidCredential => 'Email atau kata sandi tidak sesuai. Silakan coba lagi.';
+
+	/// id: 'Email ini sudah terdaftar. Silakan masuk atau reset kata sandi.'
+	String get emailAlreadyInUse => 'Email ini sudah terdaftar. Silakan masuk atau reset kata sandi.';
+
+	/// id: 'Kata sandi terlalu lemah. Gunakan minimal 8 karakter dengan kombinasi yang lebih kuat.'
+	String get weakPassword => 'Kata sandi terlalu lemah. Gunakan minimal 8 karakter dengan kombinasi yang lebih kuat.';
+
+	/// id: 'Format email tidak valid.'
+	String get invalidEmail => 'Format email tidak valid.';
+
+	/// id: 'Tidak ada koneksi internet. Login pertama dan reset kata sandi memerlukan internet.'
+	String get networkError => 'Tidak ada koneksi internet. Login pertama dan reset kata sandi memerlukan internet.';
+
+	/// id: 'Terlalu banyak percobaan. Silakan tunggu beberapa menit lalu coba lagi.'
+	String get tooManyRequests => 'Terlalu banyak percobaan. Silakan tunggu beberapa menit lalu coba lagi.';
+
+	/// id: 'Akun ini dinonaktifkan. Hubungi dukungan untuk bantuan lebih lanjut.'
+	String get userDisabled => 'Akun ini dinonaktifkan. Hubungi dukungan untuk bantuan lebih lanjut.';
+
+	/// id: 'Email ini sudah terhubung dengan metode masuk lain. Gunakan metode masuk sebelumnya.'
+	String get accountExistsWithDifferentCredential => 'Email ini sudah terhubung dengan metode masuk lain. Gunakan metode masuk sebelumnya.';
+
+	/// id: 'Masuk dengan Apple hanya tersedia pada perangkat Apple (iOS).'
+	String get unsupportedPlatform => 'Masuk dengan Apple hanya tersedia pada perangkat Apple (iOS).';
+
+	/// id: 'Konfigurasi Google Sign-In belum lengkap. Silakan coba lagi nanti.'
+	String get googleConfigError => 'Konfigurasi Google Sign-In belum lengkap. Silakan coba lagi nanti.';
+
+	/// id: 'Autentikasi gagal. Silakan coba lagi.'
+	String get generic => 'Autentikasi gagal. Silakan coba lagi.';
+}
+
 /// The flat map containing all translations for locale <id>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -460,6 +504,17 @@ extension on Translations {
 			'auth.forgotPasswordComingSoon' => 'Halaman reset kata sandi segera tersedia.',
 			'auth.createAccountComingSoon' => 'Halaman pendaftaran akun segera tersedia.',
 			'auth.signedInAs' => ({required Object email}) => 'Masuk sebagai: ${email}',
+			'auth.errors.invalidCredential' => 'Email atau kata sandi tidak sesuai. Silakan coba lagi.',
+			'auth.errors.emailAlreadyInUse' => 'Email ini sudah terdaftar. Silakan masuk atau reset kata sandi.',
+			'auth.errors.weakPassword' => 'Kata sandi terlalu lemah. Gunakan minimal 8 karakter dengan kombinasi yang lebih kuat.',
+			'auth.errors.invalidEmail' => 'Format email tidak valid.',
+			'auth.errors.networkError' => 'Tidak ada koneksi internet. Login pertama dan reset kata sandi memerlukan internet.',
+			'auth.errors.tooManyRequests' => 'Terlalu banyak percobaan. Silakan tunggu beberapa menit lalu coba lagi.',
+			'auth.errors.userDisabled' => 'Akun ini dinonaktifkan. Hubungi dukungan untuk bantuan lebih lanjut.',
+			'auth.errors.accountExistsWithDifferentCredential' => 'Email ini sudah terhubung dengan metode masuk lain. Gunakan metode masuk sebelumnya.',
+			'auth.errors.unsupportedPlatform' => 'Masuk dengan Apple hanya tersedia pada perangkat Apple (iOS).',
+			'auth.errors.googleConfigError' => 'Konfigurasi Google Sign-In belum lengkap. Silakan coba lagi nanti.',
+			'auth.errors.generic' => 'Autentikasi gagal. Silakan coba lagi.',
 			'diagnostics.title' => 'VALIDASI STACK',
 			'diagnostics.subtitle' => 'Verifikasi end-to-end Walking Skeleton sebelum pengembangan fitur P0.',
 			'diagnostics.shimmerTitle' => 'UI, ScreenUtil & Shimmer',

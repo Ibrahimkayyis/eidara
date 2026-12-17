@@ -74,7 +74,20 @@
     "authFailed": "Email or password is incorrect. Please try again.",
     "forgotPasswordComingSoon": "Password reset screen is coming soon.",
     "createAccountComingSoon": "Registration screen is coming soon.",
-    "signedInAs": "Signed in as: $email"
+    "signedInAs": "Signed in as: $email",
+    "errors": {
+      "invalidCredential": "Email or password is incorrect. Please try again.",
+      "emailAlreadyInUse": "This email is already registered. Please sign in or reset your password.",
+      "weakPassword": "Password is too weak. Use at least 8 characters with a stronger mix.",
+      "invalidEmail": "Please enter a valid email address.",
+      "networkError": "No internet connection. First-time sign-in and password reset require internet.",
+      "tooManyRequests": "Too many attempts. Please wait a few minutes and try again.",
+      "userDisabled": "This account has been disabled. Contact support for assistance.",
+      "accountExistsWithDifferentCredential": "This email is already linked to another sign-in method. Use your previous method.",
+      "unsupportedPlatform": "Sign in with Apple is only available on Apple (iOS) devices.",
+      "googleConfigError": "Google Sign-In configuration is incomplete. Please try again later.",
+      "generic": "Authentication failed. Please try again."
+    }
   },
   "diagnostics": {
     "title": "STACK VALIDATION",

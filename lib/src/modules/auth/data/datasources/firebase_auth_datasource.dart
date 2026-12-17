@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:eidara/src/core/config/app_flavor.dart';
 import 'package:eidara/src/core/error/exceptions.dart';
 import 'package:eidara/src/modules/auth/domain/entities/auth_user.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -8,9 +10,10 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 @lazySingleton
 class FirebaseAuthDataSource {
-  FirebaseAuthDataSource(this._firebaseAuth);
+  FirebaseAuthDataSource(this._firebaseAuth, this._firestore);
 
   final FirebaseAuth _firebaseAuth;
+  final FirebaseFirestore _firestore;
   bool _googleInitialized = false;
 
   AuthUser? get currentUser => _mapUser(_firebaseAuth.currentUser);
@@ -31,10 +34,21 @@ class FirebaseAuthDataSource {
       if (user == null) {
         throw const AuthException('Authentication failed.', 'null-user');
       }
+      await _syncUserProfileBestEffort(user, provider: 'password');
       return user;
     } on FirebaseAuthException catch (e) {
       // Never leak whether email or password specifically failed (PRD F1).
-      throw AuthException('Invalid credentials or network error.', e.code);
+      final normalizedCode = switch (e.code) {
+        'network-request-failed' ||
+        'too-many-requests' ||
+        'user-disabled' ||
+        'invalid-email' => e.code,
+        _ => 'invalid-credential',
+      };
+      throw AuthException(
+        'Invalid credentials or network error.',
+        normalizedCode,
+      );
     }
   }
 
@@ -56,13 +70,19 @@ class FirebaseAuthDataSource {
       if (trimmedName.isNotEmpty) {
         await firebaseUser.updateDisplayName(trimmedName);
       }
-      return AuthUser(
+      final user = AuthUser(
         uid: firebaseUser.uid,
         email: firebaseUser.email,
         displayName: trimmedName.isNotEmpty
             ? trimmedName
             : firebaseUser.displayName,
       );
+      await _syncUserProfileBestEffort(
+        user,
+        provider: 'password',
+        isNewUser: true,
+      );
+      return user;
     } on FirebaseAuthException catch (e) {
       throw AuthException(e.message ?? 'Registration failed.', e.code);
     }
@@ -71,7 +91,11 @@ class FirebaseAuthDataSource {
   Future<AuthUser> signInWithGoogle() async {
     try {
       if (!_googleInitialized) {
-        await GoogleSignIn.instance.initialize();
+        final projectId = _firebaseAuth.app.options.projectId;
+        final serverClientId = FlavorConfig.googleServerClientIdForProject(
+          projectId,
+        );
+        await GoogleSignIn.instance.initialize(serverClientId: serverClientId);
         _googleInitialized = true;
       }
       final account = await GoogleSignIn.instance.authenticate();
@@ -87,13 +111,21 @@ class FirebaseAuthDataSource {
       if (user == null) {
         throw const AuthException('Google sign-in failed.', 'null-user');
       }
+      await _syncUserProfileBestEffort(
+        user,
+        provider: 'google',
+        isNewUser: userCredential.additionalUserInfo?.isNewUser ?? false,
+      );
       return user;
     } on FirebaseAuthException catch (e) {
       throw AuthException(e.message ?? 'Google sign-in failed.', e.code);
     } on GoogleSignInException catch (e) {
+      final code = e.code == GoogleSignInExceptionCode.canceled
+          ? 'canceled'
+          : e.code.name;
       throw AuthException(
         e.description ?? 'Google sign-in cancelled or failed.',
-        e.code.name,
+        code,
       );
     }
   }
@@ -124,7 +156,17 @@ class FirebaseAuthDataSource {
       if (user == null) {
         throw const AuthException('Apple sign-in failed.', 'null-user');
       }
+      await _syncUserProfileBestEffort(
+        user,
+        provider: 'apple',
+        isNewUser: userCredential.additionalUserInfo?.isNewUser ?? false,
+      );
       return user;
+    } on SignInWithAppleAuthorizationException catch (e) {
+      final code = e.code == AuthorizationErrorCode.canceled
+          ? 'canceled'
+          : e.code.name;
+      throw AuthException(e.message, code);
     } on FirebaseAuthException catch (e) {
       throw AuthException(e.message ?? 'Apple sign-in failed.', e.code);
     }
@@ -147,6 +189,32 @@ class FirebaseAuthDataSource {
     await _firebaseAuth.signOut();
     if (_googleInitialized) {
       await GoogleSignIn.instance.signOut();
+    }
+  }
+
+  Future<void> _syncUserProfileBestEffort(
+    AuthUser user, {
+    required String provider,
+    bool isNewUser = false,
+  }) async {
+    try {
+      final payload = <String, Object?>{
+        'uid': user.uid,
+        'email': user.email,
+        'displayName': user.displayName,
+        'authProvider': provider,
+        'updatedAt': FieldValue.serverTimestamp(),
+      };
+      if (isNewUser) {
+        payload['createdAt'] = FieldValue.serverTimestamp();
+        payload['onboardingCompleted'] = false;
+      }
+      await _firestore
+          .collection('users')
+          .doc(user.uid)
+          .set(payload, SetOptions(merge: true));
+    } on Object {
+      // Best-effort cloud profile sync; never block sign-in if offline.
     }
   }
 

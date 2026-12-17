@@ -126,5 +126,19 @@ void main() {
       expect(boxB.isEmpty, isTrue);
       expect(boxB.get('secret-a'), isNull);
     });
+
+    test(
+      'automatically closes previous UID box when switching active user',
+      () async {
+        final boxA = await HiveInitializer.openUserWorkoutsBox('uid_first');
+        expect(boxA.isOpen, isTrue);
+        expect(HiveInitializer.activeUserUid, 'uid_first');
+
+        final boxB = await HiveInitializer.openUserWorkoutsBox('uid_second');
+        expect(boxA.isOpen, isFalse);
+        expect(boxB.isOpen, isTrue);
+        expect(HiveInitializer.activeUserUid, 'uid_second');
+      },
+    );
   });
 }
