@@ -24,10 +24,12 @@ abstract final class AppColors {
   // Dark Mode Surfaces (for Eidara light/dark/system theme support)
   static const Color darkCanvas = Color(0xFF111111);
   static const Color darkSurface = Color(0xFF1C1C1E);
+  static const Color darkSurfaceElevated = Color(0xFF2C2C2E);
   static const Color darkHairline = Color(0xFF39393B);
 
   // Semantic Status
   static const Color sale = Color(0xFFD30005);
+  static const Color saleBright = Color(0xFFFF5A5F);
   static const Color saleDeep = Color(0xFF780700);
   static const Color success = Color(0xFF007D48);
   static const Color successBright = Color(0xFF1EAA52);

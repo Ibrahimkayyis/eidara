@@ -9,6 +9,8 @@ import 'package:eidara/src/core/router/guards/auth_guard.dart';
 import 'package:eidara/src/core/storage/preferences/preferences_service.dart';
 import 'package:eidara/src/modules/auth/domain/entities/auth_user.dart';
 import 'package:eidara/src/modules/auth/domain/repositories/auth_repository.dart';
+import 'package:eidara/src/modules/onboarding/domain/repositories/onboarding_profile_repository.dart';
+import 'package:eidara/src/modules/training_setup/domain/repositories/training_setup_repository.dart';
 import 'package:eidara/src/modules/workout/domain/repositories/skeleton_diagnostics_repository.dart';
 import 'package:eidara/src/shared/cubits/app_settings_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +20,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class _MockAuthRepository extends Mock implements AuthRepository;
 
+class _MockOnboardingProfileRepository extends Mock
+    implements OnboardingProfileRepository;
+
+class _MockTrainingSetupRepository extends Mock
+    implements TrainingSetupRepository;
+
 class _MockDiagnosticsRepository extends Mock
     implements SkeletonDiagnosticsRepository;
 
@@ -25,6 +33,8 @@ class _MockNotificationService extends Mock implements LocalNotificationService;
 
 void main() {
   late _MockAuthRepository authRepository;
+  late _MockOnboardingProfileRepository onboardingProfileRepository;
+  late _MockTrainingSetupRepository trainingSetupRepository;
   late _MockDiagnosticsRepository diagnosticsRepository;
   late AppSettingsCubit settingsCubit;
   late AppRouter router;
@@ -35,6 +45,8 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
 
     authRepository = _MockAuthRepository();
+    onboardingProfileRepository = _MockOnboardingProfileRepository();
+    trainingSetupRepository = _MockTrainingSetupRepository();
     diagnosticsRepository = _MockDiagnosticsRepository();
     settingsCubit = AppSettingsCubit(PreferencesService(prefs));
     router = AppRouter(AuthGuard(authRepository));
@@ -67,6 +79,8 @@ void main() {
           router: router,
           settingsCubit: settingsCubit,
           authRepository: authRepository,
+          onboardingProfileRepository: onboardingProfileRepository,
+          trainingSetupRepository: trainingSetupRepository,
           diagnosticsRepository: diagnosticsRepository,
           notificationScheduler: scheduler,
           flavorConfig: FlavorConfig.dev,
@@ -116,6 +130,8 @@ void main() {
         router: router,
         settingsCubit: settingsCubit,
         authRepository: authRepository,
+        onboardingProfileRepository: onboardingProfileRepository,
+        trainingSetupRepository: trainingSetupRepository,
         diagnosticsRepository: diagnosticsRepository,
         notificationScheduler: scheduler,
         flavorConfig: FlavorConfig.dev,
@@ -147,6 +163,8 @@ void main() {
           router: router,
           settingsCubit: settingsCubit,
           authRepository: authRepository,
+          onboardingProfileRepository: onboardingProfileRepository,
+          trainingSetupRepository: trainingSetupRepository,
           diagnosticsRepository: diagnosticsRepository,
           notificationScheduler: scheduler,
           flavorConfig: FlavorConfig.dev,
@@ -190,6 +208,8 @@ void main() {
           router: router,
           settingsCubit: settingsCubit,
           authRepository: authRepository,
+          onboardingProfileRepository: onboardingProfileRepository,
+          trainingSetupRepository: trainingSetupRepository,
           diagnosticsRepository: diagnosticsRepository,
           notificationScheduler: scheduler,
           flavorConfig: FlavorConfig.dev,
