@@ -135,7 +135,8 @@ class _LoginViewState extends State<LoginView> {
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is AuthAuthenticated) {
-            unawaited(context.router.replace(const SkeletonHomeRoute()));
+            // TODO(UF-01): Route by users/{uid}.onboardingCompleted once all 5 onboarding steps are complete.
+            unawaited(context.router.replace(const OnboardingProfileRoute()));
           }
         },
         builder: (context, state) {

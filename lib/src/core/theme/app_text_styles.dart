@@ -47,6 +47,15 @@ abstract final class AppTextStyles {
     color: AppColors.ink,
   );
 
+  static const TextStyle cardTitle = TextStyle(
+    fontFamily: uiFamily,
+    fontSize: 18,
+    fontWeight: FontWeight.w600,
+    height: 1.25,
+    letterSpacing: 0,
+    color: AppColors.ink,
+  );
+
   static const TextStyle headingMd = TextStyle(
     fontFamily: uiFamily,
     fontSize: 16,

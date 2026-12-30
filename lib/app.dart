@@ -7,6 +7,8 @@ import 'package:eidara/src/core/notifications/notification_scheduler.dart';
 import 'package:eidara/src/core/router/app_router.dart';
 import 'package:eidara/src/core/theme/app_theme.dart';
 import 'package:eidara/src/modules/auth/domain/repositories/auth_repository.dart';
+import 'package:eidara/src/modules/onboarding/domain/repositories/onboarding_profile_repository.dart';
+import 'package:eidara/src/modules/training_setup/domain/repositories/training_setup_repository.dart';
 import 'package:eidara/src/modules/workout/domain/repositories/skeleton_diagnostics_repository.dart';
 import 'package:eidara/src/shared/cubits/app_settings_cubit.dart';
 import 'package:eidara/src/shared/cubits/app_settings_state.dart';
@@ -20,6 +22,8 @@ class App extends StatefulWidget {
     this.router,
     this.settingsCubit,
     this.authRepository,
+    this.onboardingProfileRepository,
+    this.trainingSetupRepository,
     this.diagnosticsRepository,
     this.notificationScheduler,
     this.flavorConfig,
@@ -28,6 +32,8 @@ class App extends StatefulWidget {
   final AppRouter? router;
   final AppSettingsCubit? settingsCubit;
   final AuthRepository? authRepository;
+  final OnboardingProfileRepository? onboardingProfileRepository;
+  final TrainingSetupRepository? trainingSetupRepository;
   final SkeletonDiagnosticsRepository? diagnosticsRepository;
   final NotificationScheduler? notificationScheduler;
   final FlavorConfig? flavorConfig;
@@ -41,6 +47,8 @@ class _AppState extends State<App> {
   late final RouterConfig<UrlState> _routerConfig;
   late final AppSettingsCubit _settingsCubit;
   late final AuthRepository _authRepository;
+  late final OnboardingProfileRepository _onboardingProfileRepository;
+  late final TrainingSetupRepository _trainingSetupRepository;
   late final SkeletonDiagnosticsRepository _diagnosticsRepository;
   late final NotificationScheduler _notificationScheduler;
   late final FlavorConfig _flavorConfig;
@@ -52,6 +60,10 @@ class _AppState extends State<App> {
     _routerConfig = _router.config();
     _settingsCubit = widget.settingsCubit ?? sl<AppSettingsCubit>();
     _authRepository = widget.authRepository ?? sl<AuthRepository>();
+    _onboardingProfileRepository =
+        widget.onboardingProfileRepository ?? sl<OnboardingProfileRepository>();
+    _trainingSetupRepository =
+        widget.trainingSetupRepository ?? sl<TrainingSetupRepository>();
     _diagnosticsRepository =
         widget.diagnosticsRepository ?? sl<SkeletonDiagnosticsRepository>();
     _notificationScheduler =
@@ -64,6 +76,12 @@ class _AppState extends State<App> {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider<AuthRepository>.value(value: _authRepository),
+        RepositoryProvider<OnboardingProfileRepository>.value(
+          value: _onboardingProfileRepository,
+        ),
+        RepositoryProvider<TrainingSetupRepository>.value(
+          value: _trainingSetupRepository,
+        ),
         RepositoryProvider<SkeletonDiagnosticsRepository>.value(
           value: _diagnosticsRepository,
         ),

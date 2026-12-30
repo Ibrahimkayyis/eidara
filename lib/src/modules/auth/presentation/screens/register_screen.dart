@@ -158,7 +158,10 @@ class _RegisterViewState extends State<RegisterView> {
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is AuthAuthenticated) {
-            unawaited(context.router.replaceAll([const SkeletonHomeRoute()]));
+            // TODO(UF-01): Route by users/{uid}.onboardingCompleted once all 5 onboarding steps are complete.
+            unawaited(
+              context.router.replaceAll([const OnboardingProfileRoute()]),
+            );
           }
         },
         builder: (context, state) {

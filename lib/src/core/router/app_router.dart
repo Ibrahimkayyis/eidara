@@ -20,6 +20,46 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: RegisterRoute.page, path: '/register'),
     AutoRoute(page: ResetPasswordRoute.page, path: '/reset-password'),
     AutoRoute(
+      page: OnboardingProfileRoute.page,
+      path: '/onboarding/profile',
+      guards: [_authGuard],
+    ),
+    AutoRoute(
+      page: TrainingGoalRoute.page,
+      path: '/onboarding/goal',
+      guards: [_authGuard],
+    ),
+    AutoRoute(
+      page: ExperienceLevelRoute.page,
+      path: '/onboarding/level',
+      guards: [_authGuard],
+    ),
+    AutoRoute(
+      page: WeeklyScheduleRoute.page,
+      path: '/onboarding/schedule',
+      guards: [_authGuard],
+    ),
+    AutoRoute(
+      page: ProgramPreviewRoute.page,
+      path: '/onboarding/preview',
+      guards: [_authGuard],
+    ),
+    AutoRoute(
+      page: ProgramBuilderRoute.page,
+      path: '/onboarding/builder',
+      guards: [_authGuard],
+    ),
+    AutoRoute(
+      page: ExerciseCatalogPickerRoute.page,
+      path: '/onboarding/builder/catalog',
+      guards: [_authGuard],
+    ),
+    AutoRoute(
+      page: WelcomeRoute.page,
+      path: '/onboarding/welcome',
+      guards: [_authGuard],
+    ),
+    AutoRoute(
       page: SkeletonHomeRoute.page,
       path: '/home',
       guards: [_authGuard],
